@@ -1,0 +1,3952 @@
+{
+ "spec_file": "openapi-v3.0.0.yaml",
+ "spec_sha256": "f6330a4c3c198b7a4e47acc73f78431baed606b4981dd63e8919516fb1572fd5",
+ "api_version": "3.0",
+ "operations": [
+  {
+   "operation_id": "addAnalystData",
+   "method": "POST",
+   "path": "/analystData/add/{analystType}/{analystObjectUUID}/{analystObjectType}",
+   "tag": "Analyst Data",
+   "summary": "Add analyst data",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "analystType",
+     "required": true,
+     "description": "Type of the analyst data."
+    },
+    {
+     "name": "analystObjectUUID",
+     "required": true,
+     "description": "UUID of the object the analyst data is on, or the SHA-256 of a value (object type AttributeValue)"
+    },
+    {
+     "name": "analystObjectType",
+     "required": true,
+     "description": "Object type that has an analyst data"
+    }
+   ],
+   "query_params": [],
+   "has_body": true,
+   "body_required": true,
+   "body_content_types": [
+    "application/json"
+   ]
+  },
+  {
+   "operation_id": "deleteAnalystData",
+   "method": "DELETE",
+   "path": "/analystData/delete/{analystType}/{analystDataID}",
+   "tag": "Analyst Data",
+   "summary": "Delete Analyst data",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "analystType",
+     "required": true,
+     "description": "Type of the analyst data."
+    },
+    {
+     "name": "analystDataID",
+     "required": true,
+     "description": "UUID or numeric ID of the Analyst data"
+    }
+   ],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "editAnalystData",
+   "method": "POST",
+   "path": "/analystData/edit/{analystType}/{analystDataID}",
+   "tag": "Analyst Data",
+   "summary": "Edit analyst data",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "analystType",
+     "required": true,
+     "description": "Type of the analyst data."
+    },
+    {
+     "name": "analystDataID",
+     "required": true,
+     "description": "UUID or numeric ID of the Analyst data"
+    }
+   ],
+   "query_params": [],
+   "has_body": true,
+   "body_required": true,
+   "body_content_types": [
+    "application/json"
+   ]
+  },
+  {
+   "operation_id": "indexAnalystData",
+   "method": "GET",
+   "path": "/analystData/index/{analystType}",
+   "tag": "Analyst Data",
+   "summary": "List Analyst data",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "analystType",
+     "required": true,
+     "description": "Type of the analyst data."
+    }
+   ],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "indexMinimalAnalystData",
+   "method": "POST",
+   "path": "/analystData/indexMinimal",
+   "tag": "Analyst Data",
+   "summary": "List minimal Analyst data",
+   "deprecated": false,
+   "path_params": [],
+   "query_params": [],
+   "has_body": true,
+   "body_required": false,
+   "body_content_types": [
+    "application/json"
+   ]
+  },
+  {
+   "operation_id": "getAnalystDataById",
+   "method": "GET",
+   "path": "/analystData/view/{analystType}/{analystDataID}",
+   "tag": "Analyst Data",
+   "summary": "Get Analyst Data by ID",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "analystType",
+     "required": true,
+     "description": "Type of the analyst data."
+    },
+    {
+     "name": "analystDataID",
+     "required": true,
+     "description": "UUID or numeric ID of the Analyst data"
+    }
+   ],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "addSavedGraphNodes",
+   "method": "POST",
+   "path": "/analyst_graphs/addNodes/{uuid}",
+   "tag": "Analyst Data",
+   "summary": "Add records to a saved graph",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "uuid",
+     "required": true,
+     "description": "UUID of the saved graph"
+    }
+   ],
+   "query_params": [],
+   "has_body": true,
+   "body_required": true,
+   "body_content_types": [
+    "application/json"
+   ]
+  },
+  {
+   "operation_id": "getSavedGraphData",
+   "method": "GET",
+   "path": "/analyst_graphs/data/{uuid}",
+   "tag": "Analyst Data",
+   "summary": "Get a saved graph with the records it draws",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "uuid",
+     "required": true,
+     "description": "UUID of the saved graph"
+    }
+   ],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "getSavedGraphEdges",
+   "method": "POST",
+   "path": "/analyst_graphs/edges",
+   "tag": "Analyst Data",
+   "summary": "Get the edges MISP holds between graph nodes",
+   "deprecated": false,
+   "path_params": [],
+   "query_params": [],
+   "has_body": true,
+   "body_required": true,
+   "body_content_types": [
+    "application/json"
+   ]
+  },
+  {
+   "operation_id": "getEditableSavedGraphs",
+   "method": "GET",
+   "path": "/analyst_graphs/editable",
+   "tag": "Analyst Data",
+   "summary": "List the saved graphs you may edit",
+   "deprecated": false,
+   "path_params": [],
+   "query_params": [
+    {
+     "name": "scope",
+     "required": false,
+     "description": "`mine` keeps only the graphs the user authored"
+    }
+   ],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "exportSavedGraph",
+   "method": "GET",
+   "path": "/analyst_graphs/export/{ref}",
+   "tag": "Analyst Data",
+   "summary": "Export saved graphs as a file",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "ref",
+     "required": true,
+     "description": "A graph UUID, or a JSON list of numeric graph ids such as `[12,14]`"
+    }
+   ],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "getSavedGraphsForTarget",
+   "method": "GET",
+   "path": "/analyst_graphs/forTarget/{type}/{uuid}",
+   "tag": "Analyst Data",
+   "summary": "List the saved graphs kept on a record",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "type",
+     "required": true,
+     "description": "The kind of record the graphs are kept on"
+    },
+    {
+     "name": "uuid",
+     "required": true,
+     "description": "UUID of the record"
+    }
+   ],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "forkSavedGraph",
+   "method": "POST",
+   "path": "/analyst_graphs/fork/{uuid}",
+   "tag": "Analyst Data",
+   "summary": "Copy a saved graph for your organisation",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "uuid",
+     "required": true,
+     "description": "UUID of the saved graph"
+    }
+   ],
+   "query_params": [],
+   "has_body": true,
+   "body_required": false,
+   "body_content_types": [
+    "application/json"
+   ]
+  },
+  {
+   "operation_id": "hideSavedGraphNodes",
+   "method": "POST",
+   "path": "/analyst_graphs/hideNodes/{uuid}",
+   "tag": "Analyst Data",
+   "summary": "Hide or show nodes of a saved graph",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "uuid",
+     "required": true,
+     "description": "UUID of the saved graph"
+    }
+   ],
+   "query_params": [],
+   "has_body": true,
+   "body_required": true,
+   "body_content_types": [
+    "application/json"
+   ]
+  },
+  {
+   "operation_id": "importSavedGraphs",
+   "method": "POST",
+   "path": "/analyst_graphs/import",
+   "tag": "Analyst Data",
+   "summary": "Import saved graphs from an export",
+   "deprecated": false,
+   "path_params": [],
+   "query_params": [],
+   "has_body": true,
+   "body_required": true,
+   "body_content_types": [
+    "application/json"
+   ]
+  },
+  {
+   "operation_id": "removeSavedGraphNodes",
+   "method": "POST",
+   "path": "/analyst_graphs/removeNodes/{uuid}",
+   "tag": "Analyst Data",
+   "summary": "Remove records from a saved graph",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "uuid",
+     "required": true,
+     "description": "UUID of the saved graph"
+    }
+   ],
+   "query_params": [],
+   "has_body": true,
+   "body_required": true,
+   "body_content_types": [
+    "application/json"
+   ]
+  },
+  {
+   "operation_id": "saveSavedGraph",
+   "method": "POST",
+   "path": "/analyst_graphs/save/{uuid}",
+   "tag": "Analyst Data",
+   "summary": "Replace the document of a saved graph",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "uuid",
+     "required": true,
+     "description": "UUID of the saved graph"
+    }
+   ],
+   "query_params": [],
+   "has_body": true,
+   "body_required": true,
+   "body_content_types": [
+    "application/json"
+   ]
+  },
+  {
+   "operation_id": "getSavedGraphThumbnail",
+   "method": "GET",
+   "path": "/analyst_graphs/thumbnail/{uuid}",
+   "tag": "Analyst Data",
+   "summary": "Get what a thumbnail of a saved graph draws",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "uuid",
+     "required": true,
+     "description": "UUID of the saved graph"
+    }
+   ],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "getCollectionWorkingGraph",
+   "method": "GET",
+   "path": "/analyst_graphs/working/{collectionUuid}",
+   "tag": "Analyst Data",
+   "summary": "Get a collection as the working view draws it",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "collectionUuid",
+     "required": true,
+     "description": ""
+    }
+   ],
+   "query_params": [
+    {
+     "name": "graph",
+     "required": false,
+     "description": "UUID of a saved graph on this collection"
+    }
+   ],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "getAttributes",
+   "method": "GET",
+   "path": "/attributes",
+   "tag": "Attributes",
+   "summary": "Get a list of attributes",
+   "deprecated": false,
+   "path_params": [],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "addAttribute",
+   "method": "POST",
+   "path": "/attributes/add/{eventId}",
+   "tag": "Attributes",
+   "summary": "Add an attribute",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "eventId",
+     "required": true,
+     "description": "UUID or numeric ID of the event"
+    }
+   ],
+   "query_params": [],
+   "has_body": true,
+   "body_required": true,
+   "body_content_types": [
+    "application/json"
+   ]
+  },
+  {
+   "operation_id": "tagAttribute",
+   "method": "POST",
+   "path": "/attributes/addTag/{attributeId}/{tagId}/local:{local}",
+   "tag": "Attributes",
+   "summary": "Add tag(s) to attribute(s)",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "attributeId",
+     "required": true,
+     "description": "Attribute ID or 'selected' to add tags to multiple attributes"
+    },
+    {
+     "name": "tagId",
+     "required": true,
+     "description": "Tag ID, tag name or tag collection ID (format collection_N)"
+    },
+    {
+     "name": "local",
+     "required": true,
+     "description": "Whether to add tag as local tag (1) or global tag (0). Leave the other path params empty if you want to add local tags using the json request body params"
+    }
+   ],
+   "query_params": [],
+   "has_body": true,
+   "body_required": false,
+   "body_content_types": [
+    "application/json"
+   ]
+  },
+  {
+   "operation_id": "getAttributeStatistics",
+   "method": "GET",
+   "path": "/attributes/attributeStatistics/{context}/{percentage}",
+   "tag": "Attributes",
+   "summary": "Get the count of attributes per category",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "context",
+     "required": true,
+     "description": "Context of the statistics."
+    },
+    {
+     "name": "percentage",
+     "required": true,
+     "description": "`0` to show attribute count, `1` for showing percentages"
+    }
+   ],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "deleteAttribute",
+   "method": "DELETE",
+   "path": "/attributes/delete/{attributeId}",
+   "tag": "Attributes",
+   "summary": "Delete an attribute",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "attributeId",
+     "required": true,
+     "description": "UUID or numeric ID of the attribute"
+    }
+   ],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "describeAttributeTypes",
+   "method": "GET",
+   "path": "/attributes/describeTypes",
+   "tag": "Attributes",
+   "summary": "Get a list of the available attribute types",
+   "deprecated": false,
+   "path_params": [],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "editAttribute",
+   "method": "PUT",
+   "path": "/attributes/edit/{attributeId}",
+   "tag": "Attributes",
+   "summary": "Edit an attribute",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "attributeId",
+     "required": true,
+     "description": "UUID or numeric ID of the attribute"
+    }
+   ],
+   "query_params": [],
+   "has_body": true,
+   "body_required": true,
+   "body_content_types": [
+    "application/json"
+   ]
+  },
+  {
+   "operation_id": "enrichAttribute",
+   "method": "POST",
+   "path": "/attributes/enrich/{attributeId}",
+   "tag": "Attributes",
+   "summary": "Enrich an attribute with the given modules",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "attributeId",
+     "required": true,
+     "description": "UUID or numeric ID of the attribute"
+    }
+   ],
+   "query_params": [],
+   "has_body": true,
+   "body_required": true,
+   "body_content_types": [
+    "application/json"
+   ]
+  },
+  {
+   "operation_id": "getAttributeByB64Value",
+   "method": "GET",
+   "path": "/attributes/getAttributeByB64Value/{base64Value}",
+   "tag": "Attributes",
+   "summary": "Get attribute(s) by value",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "base64Value",
+     "required": true,
+     "description": "Base64 encoded attribute value to search for (use `echo -n 'value' | base64 -w0`)"
+    }
+   ],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "untagAttribute",
+   "method": "POST",
+   "path": "/attributes/removeTag/{attributeId}/{tagId}",
+   "tag": "Attributes",
+   "summary": "Remove a tag from an attribute",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "attributeId",
+     "required": true,
+     "description": "UUID or numeric ID of the attribute"
+    },
+    {
+     "name": "tagId",
+     "required": true,
+     "description": "Numeric ID of the attribute"
+    }
+   ],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "restSearchAttributes",
+   "method": "POST",
+   "path": "/attributes/restSearch",
+   "tag": "Attributes",
+   "summary": "[restSearch] Get a filtered and paginated list of attributes",
+   "deprecated": false,
+   "path_params": [],
+   "query_params": [],
+   "has_body": true,
+   "body_required": true,
+   "body_content_types": [
+    "application/json"
+   ]
+  },
+  {
+   "operation_id": "restoreAttribute",
+   "method": "POST",
+   "path": "/attributes/restore/{attributeId}",
+   "tag": "Attributes",
+   "summary": "Restore an attribute",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "attributeId",
+     "required": true,
+     "description": "UUID or numeric ID of the attribute"
+    }
+   ],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "getAttributeById",
+   "method": "GET",
+   "path": "/attributes/view/{attributeId}",
+   "tag": "Attributes",
+   "summary": "Get an attribute by ID",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "attributeId",
+     "required": true,
+     "description": "UUID or numeric ID of the attribute"
+    }
+   ],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "getAuthKeys",
+   "method": "GET",
+   "path": "/auth_keys",
+   "tag": "AuthKeys",
+   "summary": "Get auth keys",
+   "deprecated": false,
+   "path_params": [],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "searchAuthKeys",
+   "method": "POST",
+   "path": "/auth_keys",
+   "tag": "AuthKeys",
+   "summary": "Search auth keys",
+   "deprecated": false,
+   "path_params": [],
+   "query_params": [],
+   "has_body": true,
+   "body_required": false,
+   "body_content_types": [
+    "application/json"
+   ]
+  },
+  {
+   "operation_id": "addAuthKey",
+   "method": "POST",
+   "path": "/auth_keys/add/{userId}",
+   "tag": "AuthKeys",
+   "summary": "Add auth keys",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "userId",
+     "required": true,
+     "description": "Numeric ID of the user"
+    }
+   ],
+   "query_params": [],
+   "has_body": true,
+   "body_required": false,
+   "body_content_types": [
+    "application/json"
+   ]
+  },
+  {
+   "operation_id": "deleteAuthKey",
+   "method": "DELETE",
+   "path": "/auth_keys/delete/{authKeyId}",
+   "tag": "AuthKeys",
+   "summary": "Delete auth key",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "authKeyId",
+     "required": true,
+     "description": "UUID or numeric ID of the auth key"
+    }
+   ],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "editAuthKey",
+   "method": "POST",
+   "path": "/auth_keys/edit/{authKeyId}",
+   "tag": "AuthKeys",
+   "summary": "Edit auth key",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "authKeyId",
+     "required": true,
+     "description": "UUID or numeric ID of the auth key"
+    }
+   ],
+   "query_params": [],
+   "has_body": true,
+   "body_required": false,
+   "body_content_types": [
+    "application/json"
+   ]
+  },
+  {
+   "operation_id": "getAuthKeyById",
+   "method": "GET",
+   "path": "/auth_keys/view/{authKeyId}",
+   "tag": "AuthKeys",
+   "summary": "View auth key",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "authKeyId",
+     "required": true,
+     "description": "UUID or numeric ID of the auth key"
+    }
+   ],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "addCollectionElement",
+   "method": "POST",
+   "path": "/collection_elements/add/{collectionId}",
+   "tag": "Collections",
+   "summary": "Add one element to a collection",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "collectionId",
+     "required": true,
+     "description": "Numeric ID of the collection"
+    }
+   ],
+   "query_params": [],
+   "has_body": true,
+   "body_required": true,
+   "body_content_types": [
+    "application/json"
+   ]
+  },
+  {
+   "operation_id": "addElementToCollection",
+   "method": "POST",
+   "path": "/collection_elements/addElementToCollection/{type}/{address}",
+   "tag": "Collections",
+   "summary": "Add one record to a collection of your organisation",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "type",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "address",
+     "required": true,
+     "description": "Record UUID, or the SHA-256 for an `AttributeValue`"
+    }
+   ],
+   "query_params": [],
+   "has_body": true,
+   "body_required": true,
+   "body_content_types": [
+    "application/json"
+   ]
+  },
+  {
+   "operation_id": "addCollectionItems",
+   "method": "POST",
+   "path": "/collection_elements/addItems/{collectionId}",
+   "tag": "Collections",
+   "summary": "Add records to a collection",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "collectionId",
+     "required": true,
+     "description": "UUID or numeric ID of the collection"
+    }
+   ],
+   "query_params": [],
+   "has_body": true,
+   "body_required": true,
+   "body_content_types": [
+    "application/json"
+   ]
+  },
+  {
+   "operation_id": "checkCollectionContains",
+   "method": "POST",
+   "path": "/collection_elements/contains/{collectionId}",
+   "tag": "Collections",
+   "summary": "Check which records a collection holds",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "collectionId",
+     "required": true,
+     "description": "UUID or numeric ID of the collection"
+    }
+   ],
+   "query_params": [],
+   "has_body": true,
+   "body_required": true,
+   "body_content_types": [
+    "application/json"
+   ]
+  },
+  {
+   "operation_id": "deleteCollectionElement",
+   "method": "POST",
+   "path": "/collection_elements/delete/{elementId}",
+   "tag": "Collections",
+   "summary": "Delete one collection element",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "elementId",
+     "required": true,
+     "description": ""
+    }
+   ],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "describeCollectionItem",
+   "method": "POST",
+   "path": "/collection_elements/describe/{collectionId}",
+   "tag": "Collections",
+   "summary": "Say why a collection holds a record",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "collectionId",
+     "required": true,
+     "description": "UUID or numeric ID of the collection"
+    }
+   ],
+   "query_params": [],
+   "has_body": true,
+   "body_required": true,
+   "body_content_types": [
+    "application/json"
+   ]
+  },
+  {
+   "operation_id": "getCollectionEventChoices",
+   "method": "GET",
+   "path": "/collection_elements/eventChoices/{collectionId}",
+   "tag": "Collections",
+   "summary": "List events a selection may go into",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "collectionId",
+     "required": true,
+     "description": "UUID or numeric ID of the collection"
+    }
+   ],
+   "query_params": [
+    {
+     "name": "q",
+     "required": false,
+     "description": "An event id, a UUID or words of the info; at most 255 characters"
+    }
+   ],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "planCollectionEvent",
+   "method": "POST",
+   "path": "/collection_elements/eventPlan/{collectionId}",
+   "tag": "Collections",
+   "summary": "Plan an event from a selection of a collection",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "collectionId",
+     "required": true,
+     "description": "UUID or numeric ID of the collection"
+    }
+   ],
+   "query_params": [],
+   "has_body": true,
+   "body_required": true,
+   "body_content_types": [
+    "application/json"
+   ]
+  },
+  {
+   "operation_id": "getCollectionElements",
+   "method": "GET",
+   "path": "/collection_elements/index/{collectionId}",
+   "tag": "Collections",
+   "summary": "List the elements of a collection",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "collectionId",
+     "required": true,
+     "description": "Numeric ID of the collection"
+    }
+   ],
+   "query_params": [
+    {
+     "name": "page",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "limit",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "removeCollectionItems",
+   "method": "POST",
+   "path": "/collection_elements/removeItems/{collectionId}",
+   "tag": "Collections",
+   "summary": "Take records out of a collection",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "collectionId",
+     "required": true,
+     "description": "UUID or numeric ID of the collection"
+    }
+   ],
+   "query_params": [],
+   "has_body": true,
+   "body_required": true,
+   "body_content_types": [
+    "application/json"
+   ]
+  },
+  {
+   "operation_id": "collectionToEvent",
+   "method": "POST",
+   "path": "/collection_elements/toEvent/{collectionId}",
+   "tag": "Collections",
+   "summary": "Make an event of a selection of a collection",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "collectionId",
+     "required": true,
+     "description": "UUID or numeric ID of the collection"
+    }
+   ],
+   "query_params": [],
+   "has_body": true,
+   "body_required": true,
+   "body_content_types": [
+    "application/json"
+   ]
+  },
+  {
+   "operation_id": "getActiveCollectionWorkspace",
+   "method": "GET",
+   "path": "/collections/active",
+   "tag": "Collections",
+   "summary": "Get your active workspace",
+   "deprecated": false,
+   "path_params": [],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "setActiveCollectionWorkspace",
+   "method": "POST",
+   "path": "/collections/active",
+   "tag": "Collections",
+   "summary": "Set or end your active workspace",
+   "deprecated": false,
+   "path_params": [],
+   "query_params": [],
+   "has_body": true,
+   "body_required": true,
+   "body_content_types": [
+    "application/json"
+   ]
+  },
+  {
+   "operation_id": "addCollection",
+   "method": "POST",
+   "path": "/collections/add",
+   "tag": "Collections",
+   "summary": "Add a collection",
+   "deprecated": false,
+   "path_params": [],
+   "query_params": [],
+   "has_body": true,
+   "body_required": true,
+   "body_content_types": [
+    "application/json"
+   ]
+  },
+  {
+   "operation_id": "setCollectionAnalysis",
+   "method": "POST",
+   "path": "/collections/analysis/{collectionId}",
+   "tag": "Collections",
+   "summary": "Set how far the investigation went",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "collectionId",
+     "required": true,
+     "description": "UUID or numeric ID of the collection"
+    }
+   ],
+   "query_params": [],
+   "has_body": true,
+   "body_required": true,
+   "body_content_types": [
+    "application/json"
+   ]
+  },
+  {
+   "operation_id": "deleteCollection",
+   "method": "DELETE",
+   "path": "/collections/delete/{collectionId}",
+   "tag": "Collections",
+   "summary": "Delete a collection",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "collectionId",
+     "required": true,
+     "description": "UUID or numeric ID of the collection"
+    }
+   ],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "editCollection",
+   "method": "POST",
+   "path": "/collections/edit/{collectionId}",
+   "tag": "Collections",
+   "summary": "Edit a collection",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "collectionId",
+     "required": true,
+     "description": "UUID or numeric ID of the collection"
+    }
+   ],
+   "query_params": [],
+   "has_body": true,
+   "body_required": true,
+   "body_content_types": [
+    "application/json"
+   ]
+  },
+  {
+   "operation_id": "getEditableCollections",
+   "method": "GET",
+   "path": "/collections/editable",
+   "tag": "Collections",
+   "summary": "List collections you may make your workspace",
+   "deprecated": false,
+   "path_params": [],
+   "query_params": [
+    {
+     "name": "scope",
+     "required": false,
+     "description": "`mine` keeps only the collections the user created themselves"
+    }
+   ],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "getCollectionsForElement",
+   "method": "GET",
+   "path": "/collections/getCollectionsForElement/{type}/{address}",
+   "tag": "Collections",
+   "summary": "List the collections holding one element",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "type",
+     "required": true,
+     "description": "The stored element type"
+    },
+    {
+     "name": "address",
+     "required": true,
+     "description": "Element UUID, or the SHA-256 for an `AttributeValue`"
+    }
+   ],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "getCollectionsForElements",
+   "method": "POST",
+   "path": "/collections/getCollectionsForElements/{type}",
+   "tag": "Collections",
+   "summary": "List the collections holding several elements",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "type",
+     "required": true,
+     "description": "The stored element type"
+    }
+   ],
+   "query_params": [],
+   "has_body": true,
+   "body_required": true,
+   "body_content_types": [
+    "application/json"
+   ]
+  },
+  {
+   "operation_id": "getCollectionsHoldingRecord",
+   "method": "GET",
+   "path": "/collections/holding/{type}/{address}",
+   "tag": "Collections",
+   "summary": "List the collections that hold a record",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "type",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "address",
+     "required": true,
+     "description": "Record UUID, or the SHA-256 of the text for a `Value`"
+    }
+   ],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "getCollections",
+   "method": "POST",
+   "path": "/collections/index/{filter}",
+   "tag": "Collections",
+   "summary": "Get a list of collections with optional filtering",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "filter",
+     "required": true,
+     "description": "Optional filter for collections"
+    }
+   ],
+   "query_params": [],
+   "has_body": true,
+   "body_required": false,
+   "body_content_types": [
+    "application/json"
+   ]
+  },
+  {
+   "operation_id": "getCollectionsMinimal",
+   "method": "POST",
+   "path": "/collections/indexMinimal",
+   "tag": "Collections",
+   "summary": "List the uuid and modification time of visible collections",
+   "deprecated": false,
+   "path_params": [],
+   "query_params": [],
+   "has_body": true,
+   "body_required": false,
+   "body_content_types": [
+    "application/json"
+   ]
+  },
+  {
+   "operation_id": "getCollectionPublishReview",
+   "method": "GET",
+   "path": "/collections/publish/{collectionId}",
+   "tag": "Collections",
+   "summary": "Review what a publish would release",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "collectionId",
+     "required": true,
+     "description": "UUID or numeric ID of the collection"
+    }
+   ],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "publishCollection",
+   "method": "POST",
+   "path": "/collections/publish/{collectionId}",
+   "tag": "Collections",
+   "summary": "Publish a collection",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "collectionId",
+     "required": true,
+     "description": "UUID or numeric ID of the collection"
+    }
+   ],
+   "query_params": [],
+   "has_body": true,
+   "body_required": false,
+   "body_content_types": [
+    "application/json"
+   ]
+  },
+  {
+   "operation_id": "quickAddCollection",
+   "method": "POST",
+   "path": "/collections/quickAdd",
+   "tag": "Collections",
+   "summary": "Create a collection, optionally fill it and make it your workspace",
+   "deprecated": false,
+   "path_params": [],
+   "query_params": [],
+   "has_body": true,
+   "body_required": true,
+   "body_content_types": [
+    "application/json"
+   ]
+  },
+  {
+   "operation_id": "getCollectionShareAlong",
+   "method": "GET",
+   "path": "/collections/shareAlong/{collectionId}",
+   "tag": "Collections",
+   "summary": "Preview what goes along when a collection is shared wider",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "collectionId",
+     "required": true,
+     "description": "UUID or numeric ID of the collection"
+    }
+   ],
+   "query_params": [
+    {
+     "name": "distribution",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "sharing_group_id",
+     "required": false,
+     "description": "Used when `distribution` is 4"
+    }
+   ],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "unpublishCollection",
+   "method": "POST",
+   "path": "/collections/unpublish/{collectionId}",
+   "tag": "Collections",
+   "summary": "Unpublish a collection",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "collectionId",
+     "required": true,
+     "description": "UUID or numeric ID of the collection"
+    }
+   ],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "getCollectionById",
+   "method": "GET",
+   "path": "/collections/view/{collectionId}",
+   "tag": "Collections",
+   "summary": "View a collection by ID",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "collectionId",
+     "required": true,
+     "description": "UUID or numeric ID of the collection"
+    }
+   ],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "addEventReport",
+   "method": "POST",
+   "path": "/eventReports/add/{eventId}",
+   "tag": "Event Report",
+   "summary": "Add Event Report",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "eventId",
+     "required": true,
+     "description": "UUID or numeric ID of the event"
+    }
+   ],
+   "query_params": [],
+   "has_body": true,
+   "body_required": true,
+   "body_content_types": [
+    "application/json"
+   ]
+  },
+  {
+   "operation_id": "deleteEventReport",
+   "method": "POST",
+   "path": "/eventReports/delete/{eventReportId}",
+   "tag": "Event Report",
+   "summary": "Delete Event Report",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "eventReportId",
+     "required": true,
+     "description": "UUID or numeric ID of the event report"
+    }
+   ],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "hardDeleteEventReport",
+   "method": "POST",
+   "path": "/eventReports/delete/{eventReportId}/{hardDelete}",
+   "tag": "Event Report",
+   "summary": "Hard Delete Event Report",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "eventReportId",
+     "required": true,
+     "description": "UUID or numeric ID of the event report"
+    },
+    {
+     "name": "hardDelete",
+     "required": true,
+     "description": "`1` for hard delete the entity, `0` for soft deletion."
+    }
+   ],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "editEventReport",
+   "method": "POST",
+   "path": "/eventReports/edit/{eventReportId}",
+   "tag": "Event Report",
+   "summary": "Edit Event Report",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "eventReportId",
+     "required": true,
+     "description": "UUID or numeric ID of the event report"
+    }
+   ],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "importFromURLEventReport",
+   "method": "POST",
+   "path": "/eventReports/importReportFromUrl/{eventId}",
+   "tag": "Event Report",
+   "summary": "Import Report From URL",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "eventId",
+     "required": true,
+     "description": "UUID or numeric ID of the event"
+    }
+   ],
+   "query_params": [],
+   "has_body": true,
+   "body_required": true,
+   "body_content_types": [
+    "application/json"
+   ]
+  },
+  {
+   "operation_id": "indexEventReport",
+   "method": "GET",
+   "path": "/eventReports/index",
+   "tag": "Event Report",
+   "summary": "Get event reports",
+   "deprecated": false,
+   "path_params": [],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "restoreEventReport",
+   "method": "POST",
+   "path": "/eventReports/restore/{eventReportId}",
+   "tag": "Event Report",
+   "summary": "Restore Event Report",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "eventReportId",
+     "required": true,
+     "description": "UUID or numeric ID of the event report"
+    }
+   ],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "viewEventReport",
+   "method": "GET",
+   "path": "/eventReports/view/{eventReportId}",
+   "tag": "Event Report",
+   "summary": "Get event report by ID",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "eventReportId",
+     "required": true,
+     "description": "UUID or numeric ID of the event report"
+    }
+   ],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "getEvents",
+   "method": "GET",
+   "path": "/events",
+   "tag": "Events",
+   "summary": "Get a list of events",
+   "deprecated": false,
+   "path_params": [],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "addEvent",
+   "method": "POST",
+   "path": "/events/add",
+   "tag": "Events",
+   "summary": "Add event",
+   "deprecated": false,
+   "path_params": [],
+   "query_params": [],
+   "has_body": true,
+   "body_required": true,
+   "body_content_types": [
+    "application/json"
+   ]
+  },
+  {
+   "operation_id": "tagEvent",
+   "method": "POST",
+   "path": "/events/addTag/{eventId}/{tagId}/local:{local}",
+   "tag": "Events",
+   "summary": "Add event tag",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "eventId",
+     "required": true,
+     "description": "UUID or numeric ID of the event"
+    },
+    {
+     "name": "tagId",
+     "required": true,
+     "description": "Numeric ID of the attribute"
+    },
+    {
+     "name": "local",
+     "required": true,
+     "description": "Whether the object should be attached locally or not to the target"
+    }
+   ],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "deleteEvent",
+   "method": "DELETE",
+   "path": "/events/delete/{eventId}",
+   "tag": "Events",
+   "summary": "Delete event",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "eventId",
+     "required": true,
+     "description": "UUID or numeric ID of the event"
+    }
+   ],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "editEvent",
+   "method": "PUT",
+   "path": "/events/edit/{eventId}",
+   "tag": "Events",
+   "summary": "Edit event",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "eventId",
+     "required": true,
+     "description": "UUID or numeric ID of the event"
+    }
+   ],
+   "query_params": [],
+   "has_body": true,
+   "body_required": true,
+   "body_content_types": [
+    "application/json"
+   ]
+  },
+  {
+   "operation_id": "enrichEvent",
+   "method": "POST",
+   "path": "/events/enrichEvent/{eventId}",
+   "tag": "Events",
+   "summary": "Enrich an event with the given modules",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "eventId",
+     "required": true,
+     "description": "UUID or numeric ID of the event"
+    }
+   ],
+   "query_params": [],
+   "has_body": true,
+   "body_required": true,
+   "body_content_types": [
+    "application/json"
+   ]
+  },
+  {
+   "operation_id": "searchEvents",
+   "method": "POST",
+   "path": "/events/index",
+   "tag": "Events",
+   "summary": "Search events",
+   "deprecated": false,
+   "path_params": [],
+   "query_params": [],
+   "has_body": true,
+   "body_required": true,
+   "body_content_types": [
+    "application/json"
+   ]
+  },
+  {
+   "operation_id": "publishEvent",
+   "method": "POST",
+   "path": "/events/publish/{eventId}",
+   "tag": "Events",
+   "summary": "Publish an event",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "eventId",
+     "required": true,
+     "description": "UUID or numeric ID of the event"
+    }
+   ],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "untagEvent",
+   "method": "POST",
+   "path": "/events/removeTag/{eventId}/{tagId}",
+   "tag": "Events",
+   "summary": "Remove event tag",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "eventId",
+     "required": true,
+     "description": "UUID or numeric ID of the event"
+    },
+    {
+     "name": "tagId",
+     "required": true,
+     "description": "Numeric ID of the attribute"
+    }
+   ],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "restSearchEvents",
+   "method": "POST",
+   "path": "/events/restSearch",
+   "tag": "Events",
+   "summary": "[restSearch] Get a filtered and paginated list of events",
+   "deprecated": false,
+   "path_params": [],
+   "query_params": [],
+   "has_body": true,
+   "body_required": true,
+   "body_content_types": [
+    "application/json"
+   ]
+  },
+  {
+   "operation_id": "unpublishEvent",
+   "method": "POST",
+   "path": "/events/unpublish/{eventId}",
+   "tag": "Events",
+   "summary": "Unpublish an event",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "eventId",
+     "required": true,
+     "description": "UUID or numeric ID of the event"
+    }
+   ],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "uploadStix1",
+   "method": "POST",
+   "path": "/events/upload_stix",
+   "tag": "Events",
+   "summary": "Import a STIX 1 package as an event",
+   "deprecated": false,
+   "path_params": [],
+   "query_params": [
+    {
+     "name": "options",
+     "required": false,
+     "description": "Import options as query string parameters, such as `?distribution=1&publish=1`. They override the envelope."
+    }
+   ],
+   "has_body": true,
+   "body_required": true,
+   "body_content_types": [
+    "application/json",
+    "application/xml"
+   ]
+  },
+  {
+   "operation_id": "uploadStix2",
+   "method": "POST",
+   "path": "/events/upload_stix/2",
+   "tag": "Events",
+   "summary": "Import a STIX 2 bundle as an event",
+   "deprecated": false,
+   "path_params": [],
+   "query_params": [
+    {
+     "name": "options",
+     "required": false,
+     "description": "Import options as query string parameters, such as `?distribution=1&publish=1`. They override the envelope."
+    }
+   ],
+   "has_body": true,
+   "body_required": true,
+   "body_content_types": [
+    "application/json"
+   ]
+  },
+  {
+   "operation_id": "getEventById",
+   "method": "GET",
+   "path": "/events/view/{eventId}",
+   "tag": "Events",
+   "summary": "Get event by ID",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "eventId",
+     "required": true,
+     "description": "UUID or numeric ID of the event"
+    }
+   ],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "getFeeds",
+   "method": "GET",
+   "path": "/feeds",
+   "tag": "Feeds",
+   "summary": "Get a list of feeds",
+   "deprecated": false,
+   "path_params": [],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "addFeed",
+   "method": "POST",
+   "path": "/feeds/add",
+   "tag": "Feeds",
+   "summary": "Add a feed",
+   "deprecated": false,
+   "path_params": [],
+   "query_params": [],
+   "has_body": true,
+   "body_required": false,
+   "body_content_types": [
+    "application/json"
+   ]
+  },
+  {
+   "operation_id": "cacheFeeds",
+   "method": "POST",
+   "path": "/feeds/cacheFeeds/{cacheFeedsScope}",
+   "tag": "Feeds",
+   "summary": "Cache feeds",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "cacheFeedsScope",
+     "required": true,
+     "description": "Cache feeds strategy"
+    }
+   ],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "disableFeed",
+   "method": "POST",
+   "path": "/feeds/disable/{feedId}",
+   "tag": "Feeds",
+   "summary": "Disable feed",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "feedId",
+     "required": true,
+     "description": "UUID or numeric ID of the feed"
+    }
+   ],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "editFeed",
+   "method": "PUT",
+   "path": "/feeds/edit/{feedId}",
+   "tag": "Feeds",
+   "summary": "Edit a feed",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "feedId",
+     "required": true,
+     "description": "UUID or numeric ID of the feed"
+    }
+   ],
+   "query_params": [],
+   "has_body": true,
+   "body_required": false,
+   "body_content_types": [
+    "application/json"
+   ]
+  },
+  {
+   "operation_id": "enableFeed",
+   "method": "POST",
+   "path": "/feeds/enable/{feedId}",
+   "tag": "Feeds",
+   "summary": "Enable feed",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "feedId",
+     "required": true,
+     "description": "UUID or numeric ID of the feed"
+    }
+   ],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "fetchFromAllFeeds",
+   "method": "POST",
+   "path": "/feeds/fetchFromAllFeeds",
+   "tag": "Feeds",
+   "summary": "Fetch from all feeds",
+   "deprecated": false,
+   "path_params": [],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "fetchFromFeed",
+   "method": "POST",
+   "path": "/feeds/fetchFromFeed/{feedId}",
+   "tag": "Feeds",
+   "summary": "Fetch from feed by ID",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "feedId",
+     "required": true,
+     "description": "UUID or numeric ID of the feed"
+    }
+   ],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "getFeedById",
+   "method": "GET",
+   "path": "/feeds/view/{feedId}",
+   "tag": "Feeds",
+   "summary": "Get a feed by ID",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "feedId",
+     "required": true,
+     "description": "UUID or numeric ID of the feed"
+    }
+   ],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "getGalaxies",
+   "method": "GET",
+   "path": "/galaxies",
+   "tag": "Galaxies",
+   "summary": "Get galaxies",
+   "deprecated": false,
+   "path_params": [],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "searchGalaxies",
+   "method": "POST",
+   "path": "/galaxies",
+   "tag": "Galaxies",
+   "summary": "Search galaxies",
+   "deprecated": false,
+   "path_params": [],
+   "query_params": [],
+   "has_body": true,
+   "body_required": true,
+   "body_content_types": [
+    "application/json"
+   ]
+  },
+  {
+   "operation_id": "attachGalaxyCluster",
+   "method": "POST",
+   "path": "/galaxies/attachCluster/{attachTargetId}/{attachTargetType}/local:{local}",
+   "tag": "Galaxies",
+   "summary": "Attach the galaxy cluster tag a given entity",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "attachTargetId",
+     "required": true,
+     "description": "UUID or numeric ID of the target entity (Event, Attribute or TagCollection)"
+    },
+    {
+     "name": "attachTargetType",
+     "required": true,
+     "description": "Type of the target entity to attach to the galaxy cluster."
+    },
+    {
+     "name": "local",
+     "required": true,
+     "description": "Whether the object should be attached locally or not to the target"
+    }
+   ],
+   "query_params": [],
+   "has_body": true,
+   "body_required": false,
+   "body_content_types": [
+    "application/json"
+   ]
+  },
+  {
+   "operation_id": "deleteGalaxy",
+   "method": "DELETE",
+   "path": "/galaxies/delete/{galaxyId}",
+   "tag": "Galaxies",
+   "summary": "Delete a galaxy",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "galaxyId",
+     "required": true,
+     "description": "UUID or numeric ID of the galaxy"
+    }
+   ],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "exportGalaxyClusters",
+   "method": "POST",
+   "path": "/galaxies/export/{galaxyId}",
+   "tag": "Galaxies",
+   "summary": "Export galaxy clusters",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "galaxyId",
+     "required": true,
+     "description": "UUID or numeric ID of the galaxy"
+    }
+   ],
+   "query_params": [],
+   "has_body": true,
+   "body_required": false,
+   "body_content_types": [
+    "application/json"
+   ]
+  },
+  {
+   "operation_id": "importGalaxyCluster",
+   "method": "POST",
+   "path": "/galaxies/import",
+   "tag": "Galaxies",
+   "summary": "Import a galaxy cluster",
+   "deprecated": false,
+   "path_params": [],
+   "query_params": [],
+   "has_body": true,
+   "body_required": true,
+   "body_content_types": [
+    "application/json"
+   ]
+  },
+  {
+   "operation_id": "updateGalaxies",
+   "method": "POST",
+   "path": "/galaxies/update",
+   "tag": "Galaxies",
+   "summary": "Force update the galaxies with the galaxy json definitions",
+   "deprecated": false,
+   "path_params": [],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "getGalaxyById",
+   "method": "GET",
+   "path": "/galaxies/view/{galaxyId}",
+   "tag": "Galaxies",
+   "summary": "Get galaxy by ID",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "galaxyId",
+     "required": true,
+     "description": "UUID or numeric ID of the galaxy"
+    }
+   ],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "addGalaxyCluster",
+   "method": "POST",
+   "path": "/galaxy_clusters/add/{galaxyId}",
+   "tag": "Galaxy Clusters",
+   "summary": "Add galaxy cluster",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "galaxyId",
+     "required": true,
+     "description": "UUID or numeric ID of the galaxy"
+    }
+   ],
+   "query_params": [],
+   "has_body": true,
+   "body_required": false,
+   "body_content_types": [
+    "application/json"
+   ]
+  },
+  {
+   "operation_id": "deleteGalaxyCluster",
+   "method": "POST",
+   "path": "/galaxy_clusters/delete/{galaxyClusterId}",
+   "tag": "Galaxy Clusters",
+   "summary": "Delete galaxy cluster",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "galaxyClusterId",
+     "required": true,
+     "description": "UUID or numeric ID of the galaxy cluster"
+    }
+   ],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "editGalaxyCluster",
+   "method": "PUT",
+   "path": "/galaxy_clusters/edit/{galaxyClusterId}",
+   "tag": "Galaxy Clusters",
+   "summary": "Edit galaxy cluster",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "galaxyClusterId",
+     "required": true,
+     "description": "UUID or numeric ID of the galaxy cluster"
+    }
+   ],
+   "query_params": [],
+   "has_body": true,
+   "body_required": false,
+   "body_content_types": [
+    "application/json"
+   ]
+  },
+  {
+   "operation_id": "getGalaxyClusters",
+   "method": "GET",
+   "path": "/galaxy_clusters/index/{galaxyId}",
+   "tag": "Galaxy Clusters",
+   "summary": "Get galaxy clusters",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "galaxyId",
+     "required": true,
+     "description": "UUID or numeric ID of the galaxy"
+    }
+   ],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "searchGalaxyClusters",
+   "method": "POST",
+   "path": "/galaxy_clusters/index/{galaxyId}",
+   "tag": "Galaxy Clusters",
+   "summary": "Search galaxy clusters",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "galaxyId",
+     "required": true,
+     "description": "UUID or numeric ID of the galaxy"
+    }
+   ],
+   "query_params": [],
+   "has_body": true,
+   "body_required": false,
+   "body_content_types": [
+    "application/json"
+   ]
+  },
+  {
+   "operation_id": "publishGalaxyCluster",
+   "method": "POST",
+   "path": "/galaxy_clusters/publish/{galaxyClusterId}",
+   "tag": "Galaxy Clusters",
+   "summary": "Publish galaxy cluster",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "galaxyClusterId",
+     "required": true,
+     "description": "UUID or numeric ID of the galaxy cluster"
+    }
+   ],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "restoreGalaxyCluster",
+   "method": "POST",
+   "path": "/galaxy_clusters/restore/{galaxyClusterId}",
+   "tag": "Galaxy Clusters",
+   "summary": "Restore galaxy cluster",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "galaxyClusterId",
+     "required": true,
+     "description": "UUID or numeric ID of the galaxy cluster"
+    }
+   ],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "unpublishGalaxyCluster",
+   "method": "POST",
+   "path": "/galaxy_clusters/unpublish/{galaxyClusterId}",
+   "tag": "Galaxy Clusters",
+   "summary": "Unpublish galaxy cluster",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "galaxyClusterId",
+     "required": true,
+     "description": "UUID or numeric ID of the galaxy cluster"
+    }
+   ],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "getGalaxyClusterById",
+   "method": "GET",
+   "path": "/galaxy_clusters/view/{galaxyClusterId}",
+   "tag": "Galaxy Clusters",
+   "summary": "Get galaxy cluster by ID",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "galaxyClusterId",
+     "required": true,
+     "description": "UUID or numeric ID of the galaxy cluster"
+    }
+   ],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "getLogs",
+   "method": "POST",
+   "path": "/admin/logs",
+   "tag": "Logs",
+   "summary": "Get instance logs",
+   "deprecated": false,
+   "path_params": [],
+   "query_params": [],
+   "has_body": true,
+   "body_required": false,
+   "body_content_types": [
+    "application/json"
+   ]
+  },
+  {
+   "operation_id": "getNoticelists",
+   "method": "GET",
+   "path": "/noticelists",
+   "tag": "Noticelists",
+   "summary": "Get a list of noticelists",
+   "deprecated": false,
+   "path_params": [],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "toggleEnableNoticelist",
+   "method": "POST",
+   "path": "/noticelists/toggleEnable/{noticelistId}",
+   "tag": "Noticelists",
+   "summary": "Enable/disable noticelist",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "noticelistId",
+     "required": true,
+     "description": "Numeric ID of the noticelist"
+    }
+   ],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "updateNoticelists",
+   "method": "POST",
+   "path": "/noticelists/update",
+   "tag": "Noticelists",
+   "summary": "Update noticelists",
+   "deprecated": false,
+   "path_params": [],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "getNoticelistById",
+   "method": "GET",
+   "path": "/noticelists/view/{noticelistId}",
+   "tag": "Noticelists",
+   "summary": "Get a noticelist by ID",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "noticelistId",
+     "required": true,
+     "description": "Numeric ID of the noticelist"
+    }
+   ],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "addObject",
+   "method": "POST",
+   "path": "/objects/add/{eventId}/{objectTemplateId}",
+   "tag": "Objects",
+   "summary": "Add an object to an event",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "eventId",
+     "required": true,
+     "description": "UUID or numeric ID of the event"
+    },
+    {
+     "name": "objectTemplateId",
+     "required": true,
+     "description": "UUID or numeric ID of the object template"
+    }
+   ],
+   "query_params": [],
+   "has_body": true,
+   "body_required": false,
+   "body_content_types": [
+    "application/json"
+   ]
+  },
+  {
+   "operation_id": "deleteObject",
+   "method": "DELETE",
+   "path": "/objects/delete/{objectId}/{hardDelete}",
+   "tag": "Objects",
+   "summary": "Delete object",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "objectId",
+     "required": true,
+     "description": "UUID or numeric ID of the object"
+    },
+    {
+     "name": "hardDelete",
+     "required": true,
+     "description": "`1` for hard delete the entity, `0` for soft deletion."
+    }
+   ],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "restSearchObjects",
+   "method": "POST",
+   "path": "/objects/restsearch",
+   "tag": "Objects",
+   "summary": "[restSearch] Get a filtered and paginated list of objects",
+   "deprecated": false,
+   "path_params": [],
+   "query_params": [],
+   "has_body": true,
+   "body_required": true,
+   "body_content_types": [
+    "application/json"
+   ]
+  },
+  {
+   "operation_id": "getObjectById",
+   "method": "GET",
+   "path": "/objects/view/{objectId}",
+   "tag": "Objects",
+   "summary": "Get object by ID",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "objectId",
+     "required": true,
+     "description": "UUID or numeric ID of the object"
+    }
+   ],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "addOrganisation",
+   "method": "POST",
+   "path": "/admin/organisations/add",
+   "tag": "Organisations",
+   "summary": "Add organisation",
+   "deprecated": false,
+   "path_params": [],
+   "query_params": [],
+   "has_body": true,
+   "body_required": false,
+   "body_content_types": [
+    "application/json"
+   ]
+  },
+  {
+   "operation_id": "deleteOrganisation",
+   "method": "DELETE",
+   "path": "/admin/organisations/delete/{organisationId}",
+   "tag": "Organisations",
+   "summary": "Delete organisation",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "organisationId",
+     "required": true,
+     "description": "UUID or numeric ID of the organisation"
+    }
+   ],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "editOrganisation",
+   "method": "PUT",
+   "path": "/admin/organisations/edit/{organisationId}",
+   "tag": "Organisations",
+   "summary": "Edit organisation",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "organisationId",
+     "required": true,
+     "description": "UUID or numeric ID of the organisation"
+    }
+   ],
+   "query_params": [],
+   "has_body": true,
+   "body_required": false,
+   "body_content_types": [
+    "application/json"
+   ]
+  },
+  {
+   "operation_id": "getOrganisations",
+   "method": "GET",
+   "path": "/organisations",
+   "tag": "Organisations",
+   "summary": "Get organisations",
+   "deprecated": false,
+   "path_params": [],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "getOrganisationById",
+   "method": "GET",
+   "path": "/organisations/view/{organisationId}",
+   "tag": "Organisations",
+   "summary": "Get organisation by ID",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "organisationId",
+     "required": true,
+     "description": "UUID or numeric ID of the organisation"
+    }
+   ],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "getServers",
+   "method": "GET",
+   "path": "/servers",
+   "tag": "Servers",
+   "summary": "Get servers",
+   "deprecated": false,
+   "path_params": [],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "addServer",
+   "method": "POST",
+   "path": "/servers/add",
+   "tag": "Servers",
+   "summary": "Add server",
+   "deprecated": false,
+   "path_params": [],
+   "query_params": [],
+   "has_body": true,
+   "body_required": false,
+   "body_content_types": [
+    "application/json"
+   ]
+  },
+  {
+   "operation_id": "cacheServer",
+   "method": "POST",
+   "path": "/servers/cache",
+   "tag": "Servers",
+   "summary": "Cache server",
+   "deprecated": false,
+   "path_params": [],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "deleteServer",
+   "method": "POST",
+   "path": "/servers/delete/{serverId}",
+   "tag": "Servers",
+   "summary": "Delete server",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "serverId",
+     "required": true,
+     "description": "UUID or numeric ID of the server"
+    }
+   ],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "editServer",
+   "method": "PUT",
+   "path": "/servers/edit/{serverId}",
+   "tag": "Servers",
+   "summary": "Edit server",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "serverId",
+     "required": true,
+     "description": "UUID or numeric ID of the server"
+    }
+   ],
+   "query_params": [],
+   "has_body": true,
+   "body_required": false,
+   "body_content_types": [
+    "application/json"
+   ]
+  },
+  {
+   "operation_id": "getServerUuid",
+   "method": "GET",
+   "path": "/servers/getInstanceUUID",
+   "tag": "Servers",
+   "summary": "Get instance UUID",
+   "deprecated": false,
+   "path_params": [],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "getPyMISPVersion",
+   "method": "GET",
+   "path": "/servers/getPyMISPVersion",
+   "tag": "Servers",
+   "summary": "Get current instance PyMISP version",
+   "deprecated": false,
+   "path_params": [],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "getServerSetting",
+   "method": "GET",
+   "path": "/servers/getSetting/{settingName}",
+   "tag": "Servers",
+   "summary": "Get server setting by name",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "settingName",
+     "required": true,
+     "description": "Setting name."
+    }
+   ],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "getServerVersion",
+   "method": "GET",
+   "path": "/servers/getVersion",
+   "tag": "Servers",
+   "summary": "Get current instance version",
+   "deprecated": false,
+   "path_params": [],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "getWorkers",
+   "method": "GET",
+   "path": "/servers/getWorkers",
+   "tag": "Servers",
+   "summary": "Get workers",
+   "deprecated": false,
+   "path_params": [],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "pullServer",
+   "method": "GET",
+   "path": "/servers/pull/{serverId}/{pullTechnique}",
+   "tag": "Servers",
+   "summary": "Pull server",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "serverId",
+     "required": true,
+     "description": "UUID or numeric ID of the server"
+    },
+    {
+     "name": "pullTechnique",
+     "required": true,
+     "description": "Pull technique to be used for pulling events from this instance."
+    }
+   ],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "pushServer",
+   "method": "GET",
+   "path": "/servers/push/{serverId}/{pushTechnique}",
+   "tag": "Servers",
+   "summary": "Push server",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "serverId",
+     "required": true,
+     "description": "UUID or numeric ID of the server"
+    },
+    {
+     "name": "pushTechnique",
+     "required": true,
+     "description": "Push technique to be used for pushing events to this instance."
+    }
+   ],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "restartDeadWorkers",
+   "method": "POST",
+   "path": "/servers/restartDeadWorkers",
+   "tag": "Servers",
+   "summary": "Restart dead workers",
+   "deprecated": false,
+   "path_params": [],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "restartWorkers",
+   "method": "POST",
+   "path": "/servers/restartWorkers",
+   "tag": "Servers",
+   "summary": "Restart workers",
+   "deprecated": false,
+   "path_params": [],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "getServerSettings",
+   "method": "GET",
+   "path": "/servers/serverSettings",
+   "tag": "Servers",
+   "summary": "Get current instance settings and diagnostics",
+   "deprecated": false,
+   "path_params": [],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "editServerSetting",
+   "method": "POST",
+   "path": "/servers/serverSettingsEdit/{settingName}",
+   "tag": "Servers",
+   "summary": "Edit server setting",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "settingName",
+     "required": true,
+     "description": "Setting name."
+    }
+   ],
+   "query_params": [],
+   "has_body": true,
+   "body_required": false,
+   "body_content_types": [
+    "application/json"
+   ]
+  },
+  {
+   "operation_id": "startWorker",
+   "method": "POST",
+   "path": "/servers/startWorker/{workerType}",
+   "tag": "Servers",
+   "summary": "Start worker",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "workerType",
+     "required": true,
+     "description": "Worker type."
+    }
+   ],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "stopWorker",
+   "method": "POST",
+   "path": "/servers/stopWorker/{workerPid}",
+   "tag": "Servers",
+   "summary": "Stop worker",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "workerPid",
+     "required": true,
+     "description": "Worker PID."
+    }
+   ],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "updateServer",
+   "method": "POST",
+   "path": "/servers/update",
+   "tag": "Servers",
+   "summary": "Update server",
+   "deprecated": false,
+   "path_params": [],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "updateServerJSON",
+   "method": "POST",
+   "path": "/servers/updateJSON",
+   "tag": "Servers",
+   "summary": "Update server JSON libraries (galaxies, taxonomies, object templates, object relationships, noticelists, warninglists). For async updates, use the /servers/updateJSON/async:1 endpoint instead.",
+   "deprecated": false,
+   "path_params": [],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "addSharingGroupBlueprint",
+   "method": "POST",
+   "path": "/sharing_group_blueprints/add",
+   "tag": "Sharing Group Blueprints",
+   "summary": "Add a sharing group blueprint",
+   "deprecated": false,
+   "path_params": [],
+   "query_params": [],
+   "has_body": true,
+   "body_required": true,
+   "body_content_types": [
+    "application/json"
+   ]
+  },
+  {
+   "operation_id": "deleteSharingGroupBlueprint",
+   "method": "DELETE",
+   "path": "/sharing_group_blueprints/delete/{sharingGroupBlueprintId}",
+   "tag": "Sharing Group Blueprints",
+   "summary": "Delete a sharing group blueprint",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "sharingGroupBlueprintId",
+     "required": true,
+     "description": "UUID or numeric ID of the sharing group blueprint"
+    }
+   ],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "detachSharingGroupBlueprint",
+   "method": "POST",
+   "path": "/sharing_group_blueprints/detach/{sharingGroupBlueprintId}",
+   "tag": "Sharing Group Blueprints",
+   "summary": "Detach the sharing group from a sharing group blueprint",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "sharingGroupBlueprintId",
+     "required": true,
+     "description": "UUID or numeric ID of the sharing group blueprint"
+    }
+   ],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "editSharingGroupBlueprint",
+   "method": "POST",
+   "path": "/sharing_group_blueprints/edit/{sharingGroupBlueprintId}",
+   "tag": "Sharing Group Blueprints",
+   "summary": "Edit a sharing group blueprint",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "sharingGroupBlueprintId",
+     "required": true,
+     "description": "UUID or numeric ID of the sharing group blueprint"
+    }
+   ],
+   "query_params": [],
+   "has_body": true,
+   "body_required": true,
+   "body_content_types": [
+    "application/json"
+   ]
+  },
+  {
+   "operation_id": "executeSharingGroupBlueprint",
+   "method": "POST",
+   "path": "/sharing_group_blueprints/execute/{sharingGroupBlueprintId}",
+   "tag": "Sharing Group Blueprints",
+   "summary": "Execute a sharing group blueprint, regenerating the sharing group",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "sharingGroupBlueprintId",
+     "required": true,
+     "description": "UUID or numeric ID of the sharing group blueprint"
+    }
+   ],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "viewSharingGroupBlueprints",
+   "method": "GET",
+   "path": "/sharing_group_blueprints/index",
+   "tag": "Sharing Group Blueprints",
+   "summary": "View the list of sharing group blueprints",
+   "deprecated": false,
+   "path_params": [],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "viewSharingGroupBlueprint",
+   "method": "GET",
+   "path": "/sharing_group_blueprints/view/{sharingGroupBlueprintId}",
+   "tag": "Sharing Group Blueprints",
+   "summary": "View a sharing group blueprint",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "sharingGroupBlueprintId",
+     "required": true,
+     "description": "UUID or numeric ID of the sharing group blueprint"
+    }
+   ],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "viewOrgsSharingGroupBlueprint",
+   "method": "GET",
+   "path": "/sharing_group_blueprints/viewOrgs/{sharingGroupBlueprintId}",
+   "tag": "Sharing Group Blueprints",
+   "summary": "View a sharing group blueprint's organisation filter result",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "sharingGroupBlueprintId",
+     "required": true,
+     "description": "UUID or numeric ID of the sharing group blueprint"
+    }
+   ],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "getSharingGroup",
+   "method": "GET",
+   "path": "/sharing_groups",
+   "tag": "Sharing Groups",
+   "summary": "Get a list of sharing groups",
+   "deprecated": false,
+   "path_params": [],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "addSharingGroup",
+   "method": "POST",
+   "path": "/sharing_groups/add",
+   "tag": "Sharing Groups",
+   "summary": "Add a sharing group",
+   "deprecated": false,
+   "path_params": [],
+   "query_params": [],
+   "has_body": true,
+   "body_required": false,
+   "body_content_types": [
+    "application/json"
+   ]
+  },
+  {
+   "operation_id": "addOrganisationToSharingGroup",
+   "method": "POST",
+   "path": "/sharing_groups/addOrg/{sharingGroupId}/{organisationId}",
+   "tag": "Sharing Groups",
+   "summary": "Add an organisation to a sharing group",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "sharingGroupId",
+     "required": true,
+     "description": "UUID or numeric ID of the sharing group"
+    },
+    {
+     "name": "organisationId",
+     "required": true,
+     "description": "UUID or numeric ID of the organisation"
+    }
+   ],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "addServerToSharingGroup",
+   "method": "POST",
+   "path": "/sharing_groups/addServer/{sharingGroupId}/{serverId}",
+   "tag": "Sharing Groups",
+   "summary": "Add a server to a sharing group",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "sharingGroupId",
+     "required": true,
+     "description": "UUID or numeric ID of the sharing group"
+    },
+    {
+     "name": "serverId",
+     "required": true,
+     "description": "UUID or numeric ID of the server"
+    }
+   ],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "deleteSharingGroup",
+   "method": "DELETE",
+   "path": "/sharing_groups/delete/{sharingGroupId}",
+   "tag": "Sharing Groups",
+   "summary": "Delete a sharing group",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "sharingGroupId",
+     "required": true,
+     "description": "UUID or numeric ID of the sharing group"
+    }
+   ],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "editSharingGroup",
+   "method": "POST",
+   "path": "/sharing_groups/edit/{sharingGroupId}",
+   "tag": "Sharing Groups",
+   "summary": "Edit a sharing group",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "sharingGroupId",
+     "required": true,
+     "description": "UUID or numeric ID of the sharing group"
+    }
+   ],
+   "query_params": [],
+   "has_body": true,
+   "body_required": false,
+   "body_content_types": [
+    "application/json"
+   ]
+  },
+  {
+   "operation_id": "removeOrganisationFromSharingGroup",
+   "method": "POST",
+   "path": "/sharing_groups/removeOrg/{sharingGroupId}/{organisationId}",
+   "tag": "Sharing Groups",
+   "summary": "Remove an organisation from a sharing group",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "sharingGroupId",
+     "required": true,
+     "description": "UUID or numeric ID of the sharing group"
+    },
+    {
+     "name": "organisationId",
+     "required": true,
+     "description": "UUID or numeric ID of the organisation"
+    }
+   ],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "removeServerFromSharingGroup",
+   "method": "POST",
+   "path": "/sharing_groups/removeServer/{sharingGroupServerId}/{serverId}",
+   "tag": "Sharing Groups",
+   "summary": "Remove a server from a sharing group",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "sharingGroupServerId",
+     "required": true,
+     "description": "UUID or numeric ID of the sharing group server"
+    },
+    {
+     "name": "serverId",
+     "required": true,
+     "description": "UUID or numeric ID of the server"
+    }
+   ],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "getSharingGroupById",
+   "method": "GET",
+   "path": "/sharing_groups/view/{sharingGroupId}",
+   "tag": "Sharing Groups",
+   "summary": "Get a sharing group by ID",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "sharingGroupId",
+     "required": true,
+     "description": "UUID or numeric ID of the sharing group"
+    }
+   ],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "addSightingByValue",
+   "method": "POST",
+   "path": "/sightings/add",
+   "tag": "Sightings",
+   "summary": "Add sightings of a list of values",
+   "deprecated": false,
+   "path_params": [],
+   "query_params": [],
+   "has_body": true,
+   "body_required": false,
+   "body_content_types": [
+    "application/json"
+   ]
+  },
+  {
+   "operation_id": "addSighting",
+   "method": "POST",
+   "path": "/sightings/add/{attributeId}",
+   "tag": "Sightings",
+   "summary": "Add sighting of an attribute",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "attributeId",
+     "required": true,
+     "description": "UUID or numeric ID of the attribute"
+    }
+   ],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "deleteSighting",
+   "method": "POST",
+   "path": "/sightings/delete/{sightingId}",
+   "tag": "Sightings",
+   "summary": "Delete sighting",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "sightingId",
+     "required": true,
+     "description": "UUID or numeric ID of the sighting"
+    }
+   ],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "getSightingsByEventId",
+   "method": "GET",
+   "path": "/sightings/index/{eventId}",
+   "tag": "Sightings",
+   "summary": "Get sightings by event ID",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "eventId",
+     "required": true,
+     "description": "UUID or numeric ID of the event"
+    }
+   ],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "getTags",
+   "method": "GET",
+   "path": "/tags",
+   "tag": "Tags",
+   "summary": "Get tags",
+   "deprecated": false,
+   "path_params": [],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "addTag",
+   "method": "POST",
+   "path": "/tags/add",
+   "tag": "Tags",
+   "summary": "Add tag",
+   "deprecated": false,
+   "path_params": [],
+   "query_params": [],
+   "has_body": true,
+   "body_required": false,
+   "body_content_types": [
+    "application/json"
+   ]
+  },
+  {
+   "operation_id": "deleteTag",
+   "method": "POST",
+   "path": "/tags/delete/{tagId}",
+   "tag": "Tags",
+   "summary": "Delete tag",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "tagId",
+     "required": true,
+     "description": "Numeric ID of the attribute"
+    }
+   ],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "editTag",
+   "method": "POST",
+   "path": "/tags/edit/{tagId}",
+   "tag": "Tags",
+   "summary": "Edit tag",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "tagId",
+     "required": true,
+     "description": "Numeric ID of the attribute"
+    }
+   ],
+   "query_params": [],
+   "has_body": true,
+   "body_required": false,
+   "body_content_types": [
+    "application/json"
+   ]
+  },
+  {
+   "operation_id": "searchTag",
+   "method": "GET",
+   "path": "/tags/search/{tagSearchTerm}",
+   "tag": "Tags",
+   "summary": "Search tag",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "tagSearchTerm",
+     "required": true,
+     "description": "Tag search term"
+    }
+   ],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "getTagById",
+   "method": "GET",
+   "path": "/tags/view/{tagId}",
+   "tag": "Tags",
+   "summary": "Get tag by ID",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "tagId",
+     "required": true,
+     "description": "Numeric ID of the attribute"
+    }
+   ],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "getTaxonomies",
+   "method": "GET",
+   "path": "/taxonomies",
+   "tag": "Taxonomies",
+   "summary": "Get taxonomies",
+   "deprecated": false,
+   "path_params": [],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "disableTaxonomy",
+   "method": "POST",
+   "path": "/taxonomies/disable/{taxonomyId}",
+   "tag": "Taxonomies",
+   "summary": "Disable taxonomy",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "taxonomyId",
+     "required": true,
+     "description": "Numeric ID of the taxonomy"
+    }
+   ],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "enableTaxonomy",
+   "method": "POST",
+   "path": "/taxonomies/enable/{taxonomyId}",
+   "tag": "Taxonomies",
+   "summary": "Enable taxonomy",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "taxonomyId",
+     "required": true,
+     "description": "Numeric ID of the taxonomy"
+    }
+   ],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "exportTaxonomy",
+   "method": "GET",
+   "path": "/taxonomies/export/{taxonomyId}",
+   "tag": "Taxonomies",
+   "summary": "Export taxonomy.",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "taxonomyId",
+     "required": true,
+     "description": "Numeric ID of the taxonomy"
+    }
+   ],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "getTaxonomyTags",
+   "method": "GET",
+   "path": "/taxonomies/taxonomy_tags/{taxonomyId}",
+   "tag": "Taxonomies",
+   "summary": "Get a taxonomy extended with tags used in events and attributes.",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "taxonomyId",
+     "required": true,
+     "description": "Numeric ID of the taxonomy"
+    }
+   ],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "updateTaxonomies",
+   "method": "POST",
+   "path": "/taxonomies/update",
+   "tag": "Taxonomies",
+   "summary": "Update taxonomies",
+   "deprecated": false,
+   "path_params": [],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "getTaxonomyById",
+   "method": "GET",
+   "path": "/taxonomies/view/{taxonomyId}",
+   "tag": "Taxonomies",
+   "summary": "Get a taxonomy by ID",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "taxonomyId",
+     "required": true,
+     "description": "Numeric ID of the taxonomy"
+    }
+   ],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "getUserSettings",
+   "method": "GET",
+   "path": "/user_settings",
+   "tag": "UserSettings",
+   "summary": "Get user settings",
+   "deprecated": false,
+   "path_params": [],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "searchUserSettings",
+   "method": "POST",
+   "path": "/user_settings",
+   "tag": "UserSettings",
+   "summary": "Search user settings",
+   "deprecated": false,
+   "path_params": [],
+   "query_params": [],
+   "has_body": true,
+   "body_required": false,
+   "body_content_types": [
+    "application/json"
+   ]
+  },
+  {
+   "operation_id": "deleteUserSettingById",
+   "method": "DELETE",
+   "path": "/user_settings/delete/{userSettingId}",
+   "tag": "UserSettings",
+   "summary": "Delete user setting by id",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "userSettingId",
+     "required": true,
+     "description": "UUID or numeric ID of the user setting"
+    }
+   ],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "getUserSettingByName",
+   "method": "GET",
+   "path": "/user_settings/getSetting/{userId}/{userSettingName}",
+   "tag": "UserSettings",
+   "summary": "Get user setting by id",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "userId",
+     "required": true,
+     "description": "Numeric ID of the user"
+    },
+    {
+     "name": "userSettingName",
+     "required": true,
+     "description": "Name of the user setting"
+    }
+   ],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "setUserSetting",
+   "method": "POST",
+   "path": "/user_settings/setSetting/{userId}/{userSettingName}",
+   "tag": "UserSettings",
+   "summary": "Set user setting",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "userId",
+     "required": true,
+     "description": "Numeric ID of the user"
+    },
+    {
+     "name": "userSettingName",
+     "required": true,
+     "description": "Name of the user setting"
+    }
+   ],
+   "query_params": [],
+   "has_body": true,
+   "body_required": false,
+   "body_content_types": [
+    "application/json"
+   ]
+  },
+  {
+   "operation_id": "getUserSettingById",
+   "method": "GET",
+   "path": "/user_settings/view/{userSettingId}",
+   "tag": "UserSettings",
+   "summary": "Get user setting by id",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "userSettingId",
+     "required": true,
+     "description": "UUID or numeric ID of the user setting"
+    }
+   ],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "getUsers",
+   "method": "GET",
+   "path": "/admin/users",
+   "tag": "Users",
+   "summary": "Get users",
+   "deprecated": false,
+   "path_params": [],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "addUser",
+   "method": "POST",
+   "path": "/admin/users/add",
+   "tag": "Users",
+   "summary": "Add user",
+   "deprecated": false,
+   "path_params": [],
+   "query_params": [],
+   "has_body": true,
+   "body_required": false,
+   "body_content_types": [
+    "application/json"
+   ]
+  },
+  {
+   "operation_id": "deleteUser",
+   "method": "DELETE",
+   "path": "/admin/users/delete/{userId}",
+   "tag": "Users",
+   "summary": "Delete user",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "userId",
+     "required": true,
+     "description": "Numeric ID of the user"
+    }
+   ],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "editUser",
+   "method": "PUT",
+   "path": "/admin/users/edit/{userId}",
+   "tag": "Users",
+   "summary": "Edit user",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "userId",
+     "required": true,
+     "description": "Numeric ID of the user"
+    }
+   ],
+   "query_params": [],
+   "has_body": true,
+   "body_required": false,
+   "body_content_types": [
+    "application/json"
+   ]
+  },
+  {
+   "operation_id": "getUserById",
+   "method": "GET",
+   "path": "/admin/users/view/{userId}",
+   "tag": "Users",
+   "summary": "Get user by ID",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "userId",
+     "required": true,
+     "description": "Numeric ID of the user"
+    }
+   ],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "resetUserPassword",
+   "method": "POST",
+   "path": "/users/initiatePasswordReset/{userId}/{firstTimeReset}",
+   "tag": "Users",
+   "summary": "Reset user password",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "userId",
+     "required": true,
+     "description": "Numeric ID of the user"
+    },
+    {
+     "name": "firstTimeReset",
+     "required": true,
+     "description": "First time reset is set to `1` only  for new user registrations."
+    }
+   ],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "deleteUserTotp",
+   "method": "DELETE",
+   "path": "/users/totp_delete/{userId}",
+   "tag": "Users",
+   "summary": "Delete user TOTP",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "userId",
+     "required": true,
+     "description": "Numeric ID of the user"
+    }
+   ],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "deleteValue",
+   "method": "POST",
+   "path": "/values/delete/{valueId}",
+   "tag": "Values",
+   "summary": "Delete a stored value",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "valueId",
+     "required": true,
+     "description": "Numeric ID of the value"
+    }
+   ],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "searchValues",
+   "method": "POST",
+   "path": "/values/search",
+   "tag": "Values",
+   "summary": "Search the stored values",
+   "deprecated": false,
+   "path_params": [],
+   "query_params": [],
+   "has_body": true,
+   "body_required": false,
+   "body_content_types": [
+    "application/json"
+   ]
+  },
+  {
+   "operation_id": "getValueByText",
+   "method": "GET",
+   "path": "/values/view",
+   "tag": "Values",
+   "summary": "Get a value by its text",
+   "deprecated": false,
+   "path_params": [],
+   "query_params": [
+    {
+     "name": "value",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "page",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "limit",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "postValueByText",
+   "method": "POST",
+   "path": "/values/view",
+   "tag": "Values",
+   "summary": "Get a value by its text",
+   "deprecated": false,
+   "path_params": [],
+   "query_params": [],
+   "has_body": true,
+   "body_required": false,
+   "body_content_types": [
+    "application/json"
+   ]
+  },
+  {
+   "operation_id": "getValueBySha256",
+   "method": "GET",
+   "path": "/values/view/sha256:{valueSha256}",
+   "tag": "Values",
+   "summary": "Get a value by the SHA-256 of its text",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "valueSha256",
+     "required": true,
+     "description": "SHA-256 of the value's text, in hexadecimal"
+    }
+   ],
+   "query_params": [
+    {
+     "name": "page",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "limit",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "getValueById",
+   "method": "GET",
+   "path": "/values/view/{valueId}",
+   "tag": "Values",
+   "summary": "Get a value and the attributes holding it",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "valueId",
+     "required": true,
+     "description": "Numeric ID of the value"
+    }
+   ],
+   "query_params": [
+    {
+     "name": "page",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "limit",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "getWarninglists",
+   "method": "GET",
+   "path": "/warninglists",
+   "tag": "Warninglists",
+   "summary": "Get a list of warninglists",
+   "deprecated": false,
+   "path_params": [],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "searchWarninglists",
+   "method": "POST",
+   "path": "/warninglists",
+   "tag": "Warninglists",
+   "summary": "Search warninglists",
+   "deprecated": false,
+   "path_params": [],
+   "query_params": [],
+   "has_body": true,
+   "body_required": false,
+   "body_content_types": [
+    "application/x-www-form-urlencoded"
+   ]
+  },
+  {
+   "operation_id": "checkValueWarninglistsMatches",
+   "method": "POST",
+   "path": "/warninglists/checkValue",
+   "tag": "Warninglists",
+   "summary": "Check if a list of values matches any warninglists",
+   "deprecated": false,
+   "path_params": [],
+   "query_params": [],
+   "has_body": true,
+   "body_required": false,
+   "body_content_types": [
+    "application/json"
+   ]
+  },
+  {
+   "operation_id": "toggleEnableWarninglist",
+   "method": "POST",
+   "path": "/warninglists/toggleEnable",
+   "tag": "Warninglists",
+   "summary": "Enable/disable warninglists",
+   "deprecated": false,
+   "path_params": [],
+   "query_params": [],
+   "has_body": true,
+   "body_required": false,
+   "body_content_types": [
+    "application/x-www-form-urlencoded"
+   ]
+  },
+  {
+   "operation_id": "updateWarninglists",
+   "method": "POST",
+   "path": "/warninglists/update",
+   "tag": "Warninglists",
+   "summary": "Update warninglists",
+   "deprecated": false,
+   "path_params": [],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  },
+  {
+   "operation_id": "getWarninglistById",
+   "method": "GET",
+   "path": "/warninglists/view/{warninglistId}",
+   "tag": "Warninglists",
+   "summary": "Get warninglist by ID",
+   "deprecated": false,
+   "path_params": [
+    {
+     "name": "warninglistId",
+     "required": true,
+     "description": "Numeric ID of the warninglist"
+    }
+   ],
+   "query_params": [],
+   "has_body": false,
+   "body_required": false,
+   "body_content_types": []
+  }
+ ]
+}

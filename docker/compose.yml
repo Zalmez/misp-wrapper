@@ -1,0 +1,133 @@
+# Local MISP 3.0 + PostgreSQL stack for integration tests.
+#   python scripts/dev_env.py          # writes docker/.env with random secrets (once)
+#   docker compose -f docker/compose.yml --env-file docker/.env up -d
+# MISP is then served at https://localhost:${MISP_HTTPS_PORT:-18443} (self-signed TLS).
+name: misp-wrapper-dev
+
+x-core-volumes: &core-volumes
+  - "misp_config:/var/www/MISP/app/Config/"
+  - "misp_logs:/var/www/MISP/app/tmp/logs/"
+  - "misp_files:/var/www/MISP/app/files/"
+  - "misp_gnupg:/var/www/MISP/.gnupg/"
+
+services:
+  redis:
+    image: ghcr.io/valkey-io/valkey:7.2
+    command: ["sh", "-c", "exec valkey-server --requirepass \"$$REDIS_PASSWORD\" --save ''"]
+    environment:
+      - "REDIS_PASSWORD=${REDIS_PASSWORD:?run scripts/dev_env.py}"
+    healthcheck:
+      test: ["CMD-SHELL", "valkey-cli -a \"$$REDIS_PASSWORD\" ping | grep -q PONG"]
+      interval: 2s
+      retries: 10
+
+  db:
+    image: postgres:16
+    environment:
+      - "POSTGRES_USER=misp"
+      - "POSTGRES_PASSWORD=${POSTGRES_PASSWORD:?run scripts/dev_env.py}"
+      - "POSTGRES_DB=misp"
+      - "PGDATA=/var/lib/postgresql/data/pgdata"
+    volumes:
+      - "postgres_data:/var/lib/postgresql/data"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U misp -d misp"]
+      interval: 2s
+      retries: 30
+
+  misp-modules:
+    image: ${MODULES_IMAGE:-ghcr.io/misp/misp-docker/misp-modules:latest}
+    environment:
+      - "TZ=UTC"
+
+  misp-core-init:
+    image: ${CORE_IMAGE:-ghcr.io/misp/misp-docker/misp-core:latest}
+    entrypoint: ["/init.sh"]
+    user: "0:0"
+    restart: "no"
+    volumes: *core-volumes
+
+  misp-core:
+    image: ${CORE_IMAGE:-ghcr.io/misp/misp-docker/misp-core:latest}
+    depends_on:
+      misp-core-init:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+      db:
+        condition: service_healthy
+    volumes: *core-volumes
+    cap_add:
+      - AUDIT_WRITE
+    healthcheck:
+      test: bash -c 'echo > /dev/tcp/127.0.0.1/9002' || exit 1
+      interval: 5s
+      timeout: 2s
+      retries: 3
+      start_period: 1800s
+    environment:
+      - "BASE_URL=https://localhost:${MISP_HTTPS_PORT:-18443}"
+      - "ADMIN_EMAIL=admin@admin.test"
+      - "ADMIN_ORG=ORGNAME"
+      - "ADMIN_PASSWORD=${ADMIN_PASSWORD:?run scripts/dev_env.py}"
+      - "ADMIN_KEY=${ADMIN_KEY:?run scripts/dev_env.py}"
+      - "ENCRYPTION_KEY=${ENCRYPTION_KEY}"
+      - "DISABLE_PRINTING_PLAINTEXT_CREDENTIALS=true"
+      - "DB_ENGINE=postgres"
+      - "POSTGRES_HOST=db"
+      - "POSTGRES_PORT=5432"
+      - "POSTGRES_USER=misp"
+      - "POSTGRES_PASSWORD=${POSTGRES_PASSWORD}"
+      - "POSTGRES_DB=misp"
+      - "REDIS_HOST=redis"
+      - "REDIS_PORT=6379"
+      - "REDIS_PASSWORD=${REDIS_PASSWORD}"
+      - "FASTCGI_LISTEN_STATUS=misp-core:9003"
+      - "PHP_LISTEN_FPM=true"
+      - "SUPERVISOR_HOST=127.0.0.1"
+      - "SUPERVISOR_USERNAME=supervisor"
+      - "SUPERVISOR_PASSWORD=supervisor"
+      - "TZ=UTC"
+
+  # Generates a self-signed localhost certificate into the nginx_certs volume on first start.
+  certs-init:
+    image: ${CORE_IMAGE:-ghcr.io/misp/misp-docker/misp-core:latest}
+    entrypoint: ["sh", "-c"]
+    command:
+      - >-
+        [ -f /certs/cert.pem ] || openssl req -x509 -newkey rsa:2048 -nodes -days 825
+        -subj /CN=localhost -addext subjectAltName=DNS:localhost,IP:127.0.0.1
+        -keyout /certs/key.pem -out /certs/cert.pem && chmod 644 /certs/cert.pem /certs/key.pem
+    user: "0:0"
+    restart: "no"
+    volumes:
+      - "nginx_certs:/certs"
+
+  misp-nginx:
+    image: ${NGINX_IMAGE:-ghcr.io/misp/misp-docker/misp-nginx:latest}
+    depends_on:
+      certs-init:
+        condition: service_completed_successfully
+      misp-core:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${MISP_HTTPS_PORT:-18443}:8443"
+    tmpfs:
+      - /etc/nginx/conf.d:mode=0755,uid=101,gid=101
+      - /var/cache/nginx:mode=0755,uid=101,gid=101
+      - /tmp:mode=1777
+    volumes:
+      - "nginx_certs:/etc/nginx/certs:ro"
+    environment:
+      - "BASE_URL=https://localhost:${MISP_HTTPS_PORT:-18443}"
+      - "FASTCGI_LISTEN=misp-core:9002"
+      - "FASTCGI_LISTEN_STATUS=misp-core:9003"
+      - "TZ=UTC"
+
+volumes:
+  postgres_data:
+  misp_config:
+  misp_logs:
+  misp_files:
+  misp_gnupg:
+  nginx_certs:
