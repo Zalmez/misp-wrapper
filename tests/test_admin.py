@@ -4,7 +4,7 @@ import json
 import httpx
 import pytest
 
-from misp_wrapper import MISPClient, load_catalog
+from misp_wrapper import MISPAPIError, MISPClient, load_catalog
 from misp_wrapper.cli import main
 
 
@@ -94,3 +94,35 @@ def test_server_add_reads_remote_key_from_stdin(isolated, monkeypatch):
     assert main(["server", "add", "--name", "peer", "--server-url", "https://peer.test", "--remote-org-id", "2"]) == 0
     assert json.loads(seen[0].content) == {"name": "peer", "url": "https://peer.test", "authkey": "r" * 40,
                                            "remote_org_id": "2"}
+
+
+def _server_client(handler):
+    return MISPClient("https://misp.test", "k" * 40, transport=httpx.MockTransport(handler))
+
+
+def test_server_add_recovers_from_encrypted_authkey_500():
+    def handler(request):
+        if request.url.path == "/servers/add":
+            return httpx.Response(500, json={"name": "An Internal Error Has Occurred."})
+        return httpx.Response(200, json=[{"Server": {"id": "3", "name": "peer", "url": "https://peer.test"}},
+                                         {"Server": {"id": "7", "name": "peer", "url": "https://peer.test"}},
+                                         {"Server": {"id": "9", "name": "other", "url": "https://peer.test"}}])
+
+    with _server_client(handler) as c:
+        assert c.servers.add("peer", "https://peer.test", "r" * 40, 2)["id"] == "7"
+
+
+def test_server_add_reraises_500_when_nothing_was_saved():
+    def handler(request):
+        if request.url.path == "/servers/add":
+            return httpx.Response(500, json={"name": "boom"})
+        return httpx.Response(200, json=[])
+
+    with _server_client(handler) as c, pytest.raises(MISPAPIError):
+        c.servers.add("peer", "https://peer.test", "r" * 40, 2)
+
+
+def test_authkey_search_filters_by_user_client_side():
+    keys = [{"AuthKey": {"id": "1", "user_id": "1"}}, {"AuthKey": {"id": "5", "user_id": "6"}}]
+    with _server_client(lambda r: httpx.Response(200, json=keys)) as c:
+        assert [k["id"] for k in c.auth_keys.search(user_id=6)] == ["5"]

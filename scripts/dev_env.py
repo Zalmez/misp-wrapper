@@ -20,7 +20,8 @@ def main() -> None:
         "\n".join([
             f"ADMIN_KEY={token(40)}",
             f"ADMIN_PASSWORD={token(20)}Aa1!",
-            f"POSTGRES_PASSWORD={token(24)}",
+            f"DB_PASSWORD={token(24)}",
+            f"DB_ROOT_PASSWORD={token(24)}",
             f"REDIS_PASSWORD={token(24)}",
             f"ENCRYPTION_KEY={token(32)}",
             "MISP_HTTPS_PORT=18443",
