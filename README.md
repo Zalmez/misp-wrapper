@@ -115,8 +115,9 @@ Regenerate the operation catalog after updating the spec: `python scripts/genera
 - [x] Unit tests (45). Integration tests for events/attributes + CLI ingest passed against the local stack
 
 ### Next
-- [ ] Integration tests for phase 1 (throwaway users/orgs/keys/feeds; sync servers without a remote)
-- [ ] Re-run all integration tests after the config/phase 1 changes
+- [x] Integration tests for phase 1 written (`tests/test_integration_admin.py`: throwaway users/orgs/keys/feeds,
+      sync servers without a remote, instance settings, CLI)
+- [ ] Run all integration tests against the local stack (phase 1 tests not yet run against a live MISP)
 - [ ] Phase 2 – threat intel, in order: tags, taxonomies, galaxies + clusters, sightings, objects,
       event reports, sharing groups (+ blueprints), warninglists, noticelists
 - [ ] Phase 3 – MISP 3.0 additions: Values, Collections, Analyst Data, user settings, logs
