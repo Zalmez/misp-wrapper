@@ -4,7 +4,9 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
-## [0.1.0] - 2026-12-17
+## [1.0.0] - 2026-12-17
+
+First public release on PyPI.
 
 ### Added
 - `MISPClient` for the MISP 3.0 Automation API, authenticated with an API key.

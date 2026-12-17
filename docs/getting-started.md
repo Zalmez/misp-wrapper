@@ -15,7 +15,7 @@ nav_order: 2
 ## Install
 
 ```bash
-pip install git+https://github.com/Zalmez/misp-wrapper.git
+pip install misp-wrapper
 ```
 
 This installs the `misp_wrapper` Python package and the `misp` command.

@@ -1,7 +1,8 @@
 # misp-wrapper
 
+[![PyPI](https://img.shields.io/pypi/v/misp-wrapper.svg)](https://pypi.org/project/misp-wrapper/)
 [![CI](https://github.com/Zalmez/misp-wrapper/actions/workflows/ci.yml/badge.svg)](https://github.com/Zalmez/misp-wrapper/actions/workflows/ci.yml)
-[![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
+[![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](https://github.com/Zalmez/misp-wrapper/blob/main/LICENSE)
 ![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-blue.svg)
 
 A Python SDK and command-line interface for the [MISP](https://www.misp-project.org/) 3.0 Automation API.
@@ -12,9 +13,9 @@ A Python SDK and command-line interface for the [MISP](https://www.misp-project.
 - **API-key authentication with profiles** — keys live in the OS credential store, never on the command line.
 - **Safe by default** — destructive commands ask for confirmation.
 
-📖 **Documentation:** [`docs/`](docs/index.md) — [Getting started](docs/getting-started.md) ·
-[Configuration](docs/configuration.md) · [CLI reference](docs/cli.md) · [Python SDK](docs/python.md) ·
-[Agent skill](docs/agent-skill.md) · [Development](docs/development.md)
+📖 **Documentation:** [zalmez.github.io/misp-wrapper](https://zalmez.github.io/misp-wrapper/) — [Getting started](https://github.com/Zalmez/misp-wrapper/blob/main/docs/getting-started.md) ·
+[Configuration](https://github.com/Zalmez/misp-wrapper/blob/main/docs/configuration.md) · [CLI reference](https://github.com/Zalmez/misp-wrapper/blob/main/docs/cli.md) · [Python SDK](https://github.com/Zalmez/misp-wrapper/blob/main/docs/python.md) ·
+[Agent skill](https://github.com/Zalmez/misp-wrapper/blob/main/docs/agent-skill.md) · [Development](https://github.com/Zalmez/misp-wrapper/blob/main/docs/development.md)
 
 ## Prerequisites
 
@@ -25,7 +26,7 @@ A Python SDK and command-line interface for the [MISP](https://www.misp-project.
 ## Installation
 
 ```bash
-pip install git+https://github.com/Zalmez/misp-wrapper.git
+pip install misp-wrapper
 ```
 
 ## Command line
@@ -56,7 +57,7 @@ misp -P prod config set url https://misp.example.org
 misp -P prod event search -f limit=5
 ```
 
-See the [CLI reference](docs/cli.md) for every command and option.
+See the [CLI reference](https://github.com/Zalmez/misp-wrapper/blob/main/docs/cli.md) for every command and option.
 
 ## Python
 
@@ -74,13 +75,13 @@ with MISPClient.from_config() as misp:          # or from_config("prod"), from_e
     galaxies = misp.call("getGalaxies")       # any operation by operationId
 ```
 
-See the [Python SDK guide](docs/python.md).
+See the [Python SDK guide](https://github.com/Zalmez/misp-wrapper/blob/main/docs/python.md).
 
 ## Configuration
 
 Settings (`url`, `api_key`, `verify_ssl`, `timeout`) are stored per profile. `MISP_URL`, `MISP_API_KEY`,
 `MISP_VERIFY_SSL` and `MISP_TIMEOUT` override the active profile, which suits CI and containers; an explicit
-`--profile` always uses only that profile. Details: [Configuration](docs/configuration.md).
+`--profile` always uses only that profile. Details: [Configuration](https://github.com/Zalmez/misp-wrapper/blob/main/docs/configuration.md).
 
 ## Agent skill
 
@@ -90,15 +91,15 @@ A bundled `misp-cli` skill teaches AI coding agents to use the CLI safely:
 misp skill install --agent opencode -g
 ```
 
-See [Agent skill](docs/agent-skill.md).
+See [Agent skill](https://github.com/Zalmez/misp-wrapper/blob/main/docs/agent-skill.md).
 
 ## Contributing
 
-Issues and pull requests are welcome. See [Development](docs/development.md) for setup and tests.
+Issues and pull requests are welcome. See [Development](https://github.com/Zalmez/misp-wrapper/blob/main/docs/development.md) for setup and tests.
 
 ## License
 
-Copyright 2026 Cato K. Myhre. Licensed under the [Apache License 2.0](LICENSE).
-Redistributions and derivative works must keep the copyright and [NOTICE](NOTICE) attribution.
+Copyright 2026 Cato K. Myhre. Licensed under the [Apache License 2.0](https://github.com/Zalmez/misp-wrapper/blob/main/LICENSE).
+Redistributions and derivative works must keep the copyright and [NOTICE](https://github.com/Zalmez/misp-wrapper/blob/main/NOTICE) attribution.
 
 MISP is a project of the [MISP Project](https://www.misp-project.org/); this is an independent client.
