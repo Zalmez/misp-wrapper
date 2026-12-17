@@ -76,7 +76,7 @@ def test_instance_info(client):
     uuid.UUID(str(value))
 
     baseurl = client.instance.get_setting("MISP.baseurl")
-    assert baseurl["setting"] == "MISP.baseurl"
+    assert baseurl["name"] == "MISP.baseurl"
     assert baseurl["value"].startswith("https://")
 
 
@@ -88,7 +88,8 @@ def test_instance_set_setting_roundtrip(client):
         client.instance.set_setting(name, text)
         assert client.instance.get_setting(name)["value"] == text
     finally:
-        client.instance.set_setting(name, original)
+        # MISP refuses an empty value unless forced.
+        client.instance.set_setting(name, original, force=not original)
 
 
 def test_instance_workers(client):
@@ -209,7 +210,9 @@ def test_cli_org_user_authkey(capsys):
         key = _run(["authkey", "add", user["id"], "--comment", "cli", "--read-only"], capsys)
         assert len(key["authkey_raw"]) == 40
         listed = _run(["authkey", "list", "--user-id", user["id"]], capsys)
-        assert [k["id"] for k in listed] == [key["id"]]
+        # MISP 3.0 also gives every new user an auto-generated key.
+        assert key["id"] in {k["id"] for k in listed}
+        assert {k["user_id"] for k in listed} == {user["id"]}
         assert main(["authkey", "delete", key["id"], "--yes"]) == 0
         capsys.readouterr()
     finally:

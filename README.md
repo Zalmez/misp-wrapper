@@ -117,7 +117,9 @@ Regenerate the operation catalog after updating the spec: `python scripts/genera
 ### Next
 - [x] Integration tests for phase 1 written (`tests/test_integration_admin.py`: throwaway users/orgs/keys/feeds,
       sync servers without a remote, instance settings, CLI)
-- [ ] Run all integration tests against the local stack (phase 1 tests not yet run against a live MISP)
+- [x] All integration tests pass against a live MISP 3.0.0 (15). Found and worked around two MISP 3.0 issues:
+      `searchAuthKeys` ignores `user_id` (filtered client-side), and add/edit server answer HTTP 500 when an
+      encryption key is set (the server is saved; the wrapper reads it back from the list)
 - [ ] Phase 2 – threat intel, in order: tags, taxonomies, galaxies + clusters, sightings, objects,
       event reports, sharing groups (+ blueprints), warninglists, noticelists
 - [ ] Phase 3 – MISP 3.0 additions: Values, Collections, Analyst Data, user settings, logs

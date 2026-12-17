@@ -2,6 +2,8 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, Iterable, Mapping
 
+from .exceptions import MISPAPIError
+
 if TYPE_CHECKING:
     from .client import MISPClient
 
@@ -178,7 +180,11 @@ class AuthKeys(_Resource):
         return _unwrap_list(self._client.call("getAuthKeys"), "AuthKey")
 
     def search(self, **filters: Any) -> list[dict[str, Any]]:
-        return _unwrap_list(self._client.call("searchAuthKeys", body=filters), "AuthKey")
+        keys = _unwrap_list(self._client.call("searchAuthKeys", body=filters), "AuthKey")
+        # MISP 3.0 does not apply the documented user_id filter (it also returns the caller's own keys).
+        if filters.get("user_id") is not None:
+            keys = [k for k in keys if str(k.get("user_id")) == str(filters["user_id"])]
+        return keys
 
     def get(self, auth_key_id: int | str) -> dict[str, Any]:
         return _unwrap(self._client.call("getAuthKeyById", path_params={"authKeyId": auth_key_id}), "AuthKey")
@@ -203,12 +209,33 @@ class Servers(_Resource):
     def list(self) -> list[dict[str, Any]]:
         return _unwrap_list(self._client.call("getServers"), "Server")
 
+    # With an encryption key configured, MISP 3.0 saves the server but then fails to JSON-encode its own
+    # response (the stored authkey is encrypted binary) and answers HTTP 500. Both add and edit therefore
+    # fall back to reading the saved server from the list, which leaves the authkey out.
+
     def add(self, name: str, url: str, authkey: str, remote_org_id: int | str, **fields: Any) -> dict[str, Any]:
         body = {"name": name, "url": url, "authkey": authkey, "remote_org_id": remote_org_id, **_clean(fields)}
-        return _unwrap(self._client.call("addServer", body=body), "Server")
+        try:
+            return _unwrap(self._client.call("addServer", body=body), "Server")
+        except MISPAPIError as exc:
+            if exc.status_code != 500:
+                raise
+            matches = [s for s in self.list() if s.get("name") == name and s.get("url") == url]
+            if not matches:
+                raise
+            return max(matches, key=lambda s: int(s["id"]))
 
     def edit(self, server_id: int | str, **fields: Any) -> dict[str, Any]:
-        return _unwrap(self._client.call("editServer", path_params={"serverId": server_id}, body=fields), "Server")
+        try:
+            return _unwrap(self._client.call("editServer", path_params={"serverId": server_id}, body=fields),
+                           "Server")
+        except MISPAPIError as exc:
+            if exc.status_code != 500:
+                raise
+            saved = [s for s in self.list() if str(s["id"]) == str(server_id)]
+            if not saved or any(str(saved[0].get(k)) != str(v) for k, v in fields.items() if k != "authkey"):
+                raise
+            return saved[0]
 
     def delete(self, server_id: int | str) -> Any:
         return self._client.call("deleteServer", path_params={"serverId": server_id})
