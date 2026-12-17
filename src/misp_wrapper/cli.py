@@ -5,6 +5,7 @@ import csv
 import json
 import os
 import sys
+from importlib import resources as pkg_resources
 from pathlib import Path
 from typing import Any, Iterable, Sequence
 
@@ -324,6 +325,57 @@ def cmd_attribute_types(args: argparse.Namespace) -> Any:
         return client.attributes.describe_types()
 
 
+# --- agent skill ------------------------------------------------------------
+
+_SKILL_FILES = {
+    "SKILL.md": "skill.md",
+    "references/commands.md": "commands.md",
+}
+
+
+def _skill_root(agent: str, global_install: bool) -> Path:
+    if not global_install:
+        roots = {
+            "agents": Path(".agents") / "skills",
+            "opencode": Path(".opencode") / "skills",
+            "claude": Path(".claude") / "skills",
+            "codex": Path(".agents") / "skills",
+        }
+        return roots[agent]
+    xdg = Path(os.environ["XDG_CONFIG_HOME"]) if os.environ.get("XDG_CONFIG_HOME") else Path.home() / ".config"
+    roots = {
+        "agents": Path.home() / ".agents" / "skills",
+        "opencode": xdg / "opencode" / "skills",
+        "claude": Path.home() / ".claude" / "skills",
+        "codex": Path.home() / ".codex" / "skills",
+    }
+    return roots[agent]
+
+
+def cmd_skill_show(args: argparse.Namespace) -> Any:
+    src = "commands.md" if args.reference else "skill.md"
+    text = pkg_resources.files(__package__).joinpath("_skill", src).read_text(encoding="utf-8")
+    sys.stdout.write(text)
+    if not text.endswith("\n"):
+        sys.stdout.write("\n")
+    return None
+
+
+def cmd_skill_install(args: argparse.Namespace) -> Any:
+    base = Path(args.dir) if args.dir else _skill_root(args.agent, args.global_install)
+    dest = base / "misp-cli"
+    if (dest / "SKILL.md").exists() and not args.force:
+        raise MISPError(f"{dest} already exists (pass --force to overwrite)")
+    skill_pkg = pkg_resources.files(__package__).joinpath("_skill")
+    written: list[str] = []
+    for rel_dest, src_name in _SKILL_FILES.items():
+        target = dest / rel_dest
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(skill_pkg.joinpath(src_name).read_text(encoding="utf-8"), encoding="utf-8")
+        written.append(rel_dest)
+    return {"skill": "misp-cli", "path": str(dest), "files": written}
+
+
 # --- parser -------------------------------------------------------------------
 
 def _add_search_args(parser: argparse.ArgumentParser) -> None:
@@ -596,6 +648,21 @@ def build_parser() -> argparse.ArgumentParser:
     p = feed.add_parser("cache", help="cache feeds")
     p.add_argument("scope", nargs="?", default="all", help="all (default), freetext, misp or a feed ID")
     p.set_defaults(func=_run(lambda c, a: c.feeds.cache(a.scope)))
+
+    # skill
+    skill = groups.add_parser("skill", help="inspect or install the bundled misp-cli agent skill").add_subparsers(
+        dest="action", required=True)
+    p = skill.add_parser("show", help="print the bundled SKILL.md (or reference guide)")
+    p.add_argument("--reference", action="store_true", help="print references/commands.md instead of SKILL.md")
+    p.set_defaults(func=cmd_skill_show)
+    p = skill.add_parser("install", help="install the misp-cli skill for an AI coding agent")
+    p.add_argument("--agent", choices=("agents", "opencode", "claude", "codex"), default="agents",
+                   help="target agent convention (default: agents -> .agents/skills)")
+    p.add_argument("-g", "--global", dest="global_install", action="store_true",
+                   help="install into the user-global skills directory instead of the current project")
+    p.add_argument("--dir", help="custom skills directory (overrides --agent and --global)")
+    p.add_argument("--force", action="store_true", help="overwrite an existing misp-cli skill installation")
+    p.set_defaults(func=cmd_skill_install)
     return parser
 
 

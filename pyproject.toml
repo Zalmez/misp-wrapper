@@ -1,17 +1,40 @@
 [build-system]
-requires = ["setuptools>=69"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "misp-wrapper"
 version = "0.1.0"
-description = "Python client and CLI for the MISP 3.0 Automation API"
+description = "Python SDK and CLI for the MISP 3.0 Automation API"
 readme = "README.md"
 requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "Cato K. Myhre" }]
+keywords = ["misp", "threat-intelligence", "cti", "security", "ioc", "cli", "sdk"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Information Technology",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security",
+]
 dependencies = ["httpx>=0.27", "keyring>=25"]
 
 [project.optional-dependencies]
-dev = ["pytest>=8", "pyyaml>=6"]
+dev = ["pytest>=8", "build>=1"]
+
+[project.urls]
+Homepage = "https://github.com/Zalmez/misp-wrapper"
+Documentation = "https://github.com/Zalmez/misp-wrapper/tree/main/docs"
+Repository = "https://github.com/Zalmez/misp-wrapper.git"
+Issues = "https://github.com/Zalmez/misp-wrapper/issues"
+Changelog = "https://github.com/Zalmez/misp-wrapper/blob/main/CHANGELOG.md"
 
 [project.scripts]
 misp = "misp_wrapper.cli:main"
@@ -20,7 +43,7 @@ misp = "misp_wrapper.cli:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-misp_wrapper = ["_operations.json"]
+misp_wrapper = ["_operations.json", "_skill/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

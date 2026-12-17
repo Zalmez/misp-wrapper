@@ -1,6 +1,6 @@
 """Phase 1 (instance management) tests against a live MISP. Run with: pytest -m integration
 
-Requires MISP_URL and MISP_API_KEY of a site admin (MISP_VERIFY_SSL=false for the local stack).
+Requires MISP_URL and MISP_API_KEY of a site admin (MISP_VERIFY_SSL=false for self-signed certificates).
 Everything created here is throwaway and removed again; sync servers point at an unreachable
 remote, so pull/push are not exercised.
 """

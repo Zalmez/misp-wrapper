@@ -144,3 +144,38 @@ def test_cli_missing_key(isolated, monkeypatch, capsys):
     monkeypatch.setenv("MISP_URL", "https://misp.test")
     assert main(["event", "get", "1"]) == 2
     assert "api_key" in capsys.readouterr().err
+
+
+def test_cli_skill_show_and_install(tmp_path, capsys):
+    from pathlib import Path
+
+    assert main(["skill", "show"]) == 0
+    skill_md = capsys.readouterr().out
+    assert "name: misp-cli" in skill_md
+
+    assert main(["skill", "show", "--reference"]) == 0
+    ref_md = capsys.readouterr().out
+    assert "# MISP CLI Command Reference" in ref_md
+
+    assert main(["skill", "install", "--dir", str(tmp_path)]) == 0
+    out = json.loads(capsys.readouterr().out)
+    installed = Path(out["path"])
+    assert (installed / "SKILL.md").read_text(encoding="utf-8") == skill_md
+    assert (installed / "references" / "commands.md").read_text(encoding="utf-8") == ref_md
+
+    # Refuses to overwrite without --force, succeeds with --force
+    assert main(["skill", "install", "--dir", str(tmp_path)]) == 2
+    assert "--force" in capsys.readouterr().err
+    assert main(["skill", "install", "--dir", str(tmp_path), "--force"]) == 0
+
+
+def test_bundled_skill_matches_repo_skill():
+    from pathlib import Path
+
+    repo_root = Path(__file__).resolve().parents[1]
+    pkg_dir = repo_root / "src" / "misp_wrapper" / "_skill"
+    skill_dir = repo_root / ".agents" / "skills" / "misp-cli"
+    assert (pkg_dir / "skill.md").read_text(encoding="utf-8") == (skill_dir / "SKILL.md").read_text(encoding="utf-8")
+    assert (pkg_dir / "commands.md").read_text(encoding="utf-8") == (
+        skill_dir / "references" / "commands.md"
+    ).read_text(encoding="utf-8")

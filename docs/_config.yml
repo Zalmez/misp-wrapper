@@ -1,0 +1,12 @@
+title: misp-wrapper
+description: Python SDK and CLI for the MISP 3.0 Automation API
+remote_theme: just-the-docs/just-the-docs
+plugins:
+  - jekyll-remote-theme
+  - jekyll-relative-links
+relative_links:
+  enabled: true
+  collections: false
+aux_links:
+  GitHub: https://github.com/Zalmez/misp-wrapper
+footer_content: "Copyright &copy; 2026 Cato K. Myhre. Licensed under the Apache License 2.0."

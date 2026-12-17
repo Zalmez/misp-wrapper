@@ -1,6 +1,6 @@
 """End-to-end tests against a live MISP. Run with: pytest -m integration
 
-Requires MISP_URL and MISP_API_KEY (and MISP_VERIFY_SSL=false for the local self-signed stack).
+Requires MISP_URL and MISP_API_KEY (and MISP_VERIFY_SSL=false for self-signed certificates).
 """
 
 import json

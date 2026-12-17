@@ -1,0 +1,13 @@
+misp-wrapper
+Copyright 2026 Cato K. Myhre
+
+This product includes software developed by Cato K. Myhre
+(https://github.com/Zalmez/misp-wrapper).
+
+Licensed under the Apache License, Version 2.0. Redistributions and derivative
+works must retain this NOTICE file and give appropriate credit to the original
+author, as described in section 4 of the License.
+
+The bundled operation catalog (src/misp_wrapper/_operations.json) is derived
+from the MISP OpenAPI specification published by the MISP Project
+(https://www.misp-project.org/openapi/).
