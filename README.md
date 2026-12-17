@@ -74,15 +74,14 @@ misp feed    list|get|add|edit|enable|disable|fetch|cache
 `--batch-size`, preview with `--dry-run`. Destructive commands ask for confirmation; `--yes` skips it
 (required in non-interactive sessions).
 
-## Local MISP 3.0 + MariaDB test stack
+## Local MISP 3.0 + PostgreSQL test stack
 
 ```powershell
 python scripts/dev_env.py                                  # docker/.env with random secrets (git-ignored)
 docker compose -f docker/compose.yml --env-file docker/.env up -d --wait --wait-timeout 1800
 ```
 
-Serves `https://localhost:18443` (self-signed). The public misp-docker images only ship the MySQL/MariaDB
-driver and schema, so the stack uses MariaDB; PostgreSQL needs a custom `misp-core` build. Set
+Serves `https://localhost:18443` (self-signed). Uses the public misp-docker images by default; set
 `CORE_IMAGE`, `NGINX_IMAGE`, `MODULES_IMAGE` in `docker/.env` to use your own builds. The admin key is
 `ADMIN_KEY` in `docker/.env`.
 
@@ -109,7 +108,7 @@ Regenerate the operation catalog after updating the spec: `python scripts/genera
       "Authentication failed" maps to `MISPAuthError`), key never shown in `repr`
 - [x] Generic access to every operation: `client.call(...)` / `misp api ...`, `misp ops list|show`
 - [x] Events + attributes (incl. bulk ingest from JSON/CSV/text)
-- [x] Local MISP 3.0 Docker stack on **MariaDB 10.11** (public misp-docker images have no PostgreSQL support)
+- [x] Local MISP 3.0 on **PostgreSQL 16** Docker stack (verified: MISP schema in Postgres)
 - [x] Persistent config with **profiles**, keys in the OS credential store (`misp config ...`, `from_config()`)
 - [x] Phase 1 – instance management: users, organisations, API keys, sync servers, instance
       (version/settings/workers/updates), feeds; confirmations + `--yes` on destructive commands
@@ -118,7 +117,7 @@ Regenerate the operation catalog after updating the spec: `python scripts/genera
 ### Next
 - [x] Integration tests for phase 1 written (`tests/test_integration_admin.py`: throwaway users/orgs/keys/feeds,
       sync servers without a remote, instance settings, CLI)
-- [x] All integration tests pass against the local stack (15). Found and worked around two MISP 3.0 issues:
+- [x] All integration tests pass against a live MISP 3.0.0 (15). Found and worked around two MISP 3.0 issues:
       `searchAuthKeys` ignores `user_id` (filtered client-side), and add/edit server answer HTTP 500 when an
       encryption key is set (the server is saved; the wrapper reads it back from the list)
 - [ ] Phase 2 – threat intel, in order: tags, taxonomies, galaxies + clusters, sightings, objects,

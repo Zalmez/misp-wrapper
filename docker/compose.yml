@@ -1,6 +1,4 @@
-# Local MISP 3.0 + MariaDB stack for integration tests.
-# (The public misp-docker images only ship the MySQL/MariaDB driver and schema; PostgreSQL needs a
-#  custom misp-core build with pdo_pgsql and INSTALL/POSTGRESQL.sql, set via CORE_IMAGE.)
+# Local MISP 3.0 + PostgreSQL stack for integration tests.
 #   python scripts/dev_env.py          # writes docker/.env with random secrets (once)
 #   docker compose -f docker/compose.yml --env-file docker/.env up -d
 # MISP is then served at https://localhost:${MISP_HTTPS_PORT:-18443} (self-signed TLS).
@@ -24,17 +22,16 @@ services:
       retries: 10
 
   db:
-    image: mariadb:10.11
+    image: postgres:16
     environment:
-      - "MYSQL_USER=misp"
-      - "MYSQL_PASSWORD=${DB_PASSWORD:?run scripts/dev_env.py}"
-      - "MYSQL_ROOT_PASSWORD=${DB_ROOT_PASSWORD:?run scripts/dev_env.py}"
-      - "MYSQL_DATABASE=misp"
-    command: "--innodb-buffer-pool-size=512M --innodb-log-file-size=128M"
+      - "POSTGRES_USER=misp"
+      - "POSTGRES_PASSWORD=${POSTGRES_PASSWORD:?run scripts/dev_env.py}"
+      - "POSTGRES_DB=misp"
+      - "PGDATA=/var/lib/postgresql/data/pgdata"
     volumes:
-      - "mysql_data:/var/lib/mysql"
+      - "postgres_data:/var/lib/postgresql/data"
     healthcheck:
-      test: ["CMD-SHELL", "mariadb-admin -u misp -p\"$$MYSQL_PASSWORD\" status"]
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U misp -d misp"]
       interval: 2s
       retries: 30
 
@@ -76,11 +73,12 @@ services:
       - "ADMIN_KEY=${ADMIN_KEY:?run scripts/dev_env.py}"
       - "ENCRYPTION_KEY=${ENCRYPTION_KEY}"
       - "DISABLE_PRINTING_PLAINTEXT_CREDENTIALS=true"
-      - "MYSQL_HOST=db"
-      - "MYSQL_PORT=3306"
-      - "MYSQL_USER=misp"
-      - "MYSQL_PASSWORD=${DB_PASSWORD}"
-      - "MYSQL_DATABASE=misp"
+      - "DB_ENGINE=postgres"
+      - "POSTGRES_HOST=db"
+      - "POSTGRES_PORT=5432"
+      - "POSTGRES_USER=misp"
+      - "POSTGRES_PASSWORD=${POSTGRES_PASSWORD}"
+      - "POSTGRES_DB=misp"
       - "REDIS_HOST=redis"
       - "REDIS_PORT=6379"
       - "REDIS_PASSWORD=${REDIS_PASSWORD}"
@@ -127,7 +125,7 @@ services:
       - "TZ=UTC"
 
 volumes:
-  mysql_data:
+  postgres_data:
   misp_config:
   misp_logs:
   misp_files:
